@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SutureSocket™ — Coming soon</title>
+  <meta name="description" content="SutureSocket™ is an orthopaedic medical device currently in development." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg transform='rotate(-30)'%3E%3Cpath fill='%230C1E35' fill-rule='evenodd' d='M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z'/%3E%3Cpath d='M-15 0H15' fill='none' stroke='%230284C7' stroke-width='11' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@400;500&display=swap" />
+  <style>
+    /* Brand palette — SutureSocket Brand Guidelines v2 */
+    :root {
+      --indigo: #0C1E35;
+      --sky: #38BDF8;
+      --amber: #F59E0B;
+      --white: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.72);
+      --rule: rgba(56, 189, 248, 0.24);
+      --gutter: clamp(24px, 5vw, 76px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background-color: var(--indigo);
+      color: var(--white);
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(28px, 4.5vh, 52px) var(--gutter);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+      overflow: hidden;
+    }
+
+    /* Large cropped architectural symbol carrying the layout (Guidelines p.1 & p.10) */
+    .symbol-backdrop {
+      position: absolute;
+      right: clamp(-360px, -18vw, -180px);
+      top: 50%;
+      width: min(86vh, 760px);
+      height: min(86vh, 760px);
+      transform: translateY(-50%);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .symbol-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .crosshair {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+
+    /* Official reversed small logo (184 px wide, under 300 px threshold — solid symbol, no TM) */
+    .brand-logo {
+      display: inline-block;
+      width: 184px;
+      height: auto;
+    }
+
+    .brand-logo svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--sky);
+    }
+
+    .status-line::before {
+      content: "";
+      width: 2px;
+      height: 20px;
+      background-color: var(--amber);
+      flex: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Jost", "Century Gothic", sans-serif;
+      font-weight: 400;
+      font-size: clamp(36px, 4.8vw, 62px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 34em;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    .copyright {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    @media (max-width: 900px) {
+      .symbol-backdrop {
+        width: 440px;
+        height: 440px;
+        right: -190px;
+        top: 52%;
+        opacity: 0.24;
+      }
+    }
+
+    @media (max-width: 540px) {
+      body {
+        font-size: 16px;
+      }
+      .brand-logo {
+        width: 156px;
+      }
+      .symbol-backdrop {
+        width: 340px;
+        height: 340px;
+        right: -160px;
+        opacity: 0.18;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Large cropped official SutureSocket symbol (Guidelines p.1 & p.10) -->
+    <div class="symbol-backdrop" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -62 124 124">
+        <!-- Subtle engineering centreline crosshairs (Guidelines cover p.1) -->
+        <line x1="-62" y1="0" x2="62" y2="0" stroke="#38BDF8" stroke-width="0.35" stroke-dasharray="4 2 0.8 2" opacity="0.28" />
+        <line x1="0" y1="-62" x2="0" y2="62" stroke="#38BDF8" stroke-width="0.35" stroke-dasharray="4 2 0.8 2" opacity="0.28" />
+        <!-- Official detailed symbol artwork -->
+        <g transform="rotate(-30)">
+          <circle r="48.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+          <path fill="none" stroke="#38BDF8" stroke-width="1.25" d="M21.5 -37.24A43 43 0 1 1 -37.24 -21.5" />
+          <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" d="M28.91 -5.4A5.61 5.61 0 0 1 28.91 5.4A14.01 14.01 0 0 0 19.13 22.34A5.61 5.61 0 0 1 9.78 27.74A14.01 14.01 0 0 0 -9.78 27.74A5.61 5.61 0 0 1 -19.13 22.34A14.01 14.01 0 0 0 -28.91 5.4A5.61 5.61 0 0 1 -28.91 -5.4A14.01 14.01 0 0 0 -19.13 -22.34A5.61 5.61 0 0 1 -9.78 -27.74A14.01 14.01 0 0 0 9.78 -27.74A5.61 5.61 0 0 1 19.13 -22.34A14.01 14.01 0 0 0 28.91 -5.4Z" />
+          <path fill="none" stroke="#38BDF8" stroke-width="1.35" stroke-linejoin="round" d="M-3.75 -12.45A13 13 0 0 0 -3.75 12.45V3H3.75V12.45A13 13 0 0 0 3.75 -12.45V-3H-3.75Z" />
+        </g>
+      </svg>
+    </div>
+
+    <header>
+      <div class="brand-logo" role="img" aria-label="SutureSocket">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 555.63 104" aria-hidden="true">
+          <g transform="translate(50 50) scale(1)">
+            <g transform="rotate(-30)">
+              <path fill="#FFFFFF" fill-rule="evenodd" d="M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z" />
+              <path d="M-15 0H15" fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" />
+            </g>
+          </g>
+          <path fill="#FFFFFF" d="M130.06 60.89 124.89 64.38Q126.64 67.88 129.41 70.96Q132.18 74.04 135.87 75.9Q139.56 77.76 143.89 77.76Q147.08 77.76 150.01 76.7Q152.93 75.63 155.25 73.66Q157.57 71.68 158.9 68.87Q160.23 66.06 160.23 62.56Q160.23 58.91 158.94 56.29Q157.64 53.67 155.63 51.81Q153.62 49.94 151.26 48.73Q148.9 47.51 146.78 46.75Q142.14 45.16 139.44 43.52Q136.74 41.89 135.6 40.03Q134.46 38.16 134.46 35.96Q134.46 33.38 136.44 31.29Q138.42 29.2 142.75 29.2Q145.86 29.2 148.03 30.41Q150.2 31.63 151.72 33.53Q153.24 35.43 154.22 37.4L159.77 34.21Q158.48 31.4 156.2 28.85Q153.92 26.31 150.69 24.67Q147.46 23.04 143.13 23.04Q138.64 23.04 135.15 24.83Q131.65 26.61 129.68 29.73Q127.7 32.84 127.7 36.8Q127.7 40.44 129.11 42.95Q130.51 45.46 132.72 47.17Q134.92 48.88 137.35 49.98Q139.78 51.08 141.76 51.77Q144.8 52.83 147.5 54.16Q150.2 55.49 151.87 57.62Q153.54 59.75 153.54 63.32Q153.54 66.97 150.96 69.32Q148.37 71.68 144.12 71.68Q140.92 71.68 138.42 70.31Q135.91 68.94 133.89 66.51Q131.88 64.08 130.06 60.89ZM176.95 63.32V42.04H170.87V64.08Q170.87 70.31 174.14 74.04Q177.4 77.76 182.88 77.76Q186.37 77.76 188.96 76.2Q191.54 74.64 193.29 71.53V77H199.37V42.04H193.29V63.32Q193.29 65.9 192.19 67.88Q191.08 69.86 189.07 70.96Q187.06 72.06 184.4 72.06Q180.75 72.06 178.85 69.78Q176.95 67.5 176.95 63.32ZM206.97 42.04V47.74H224.45V42.04ZM212.67 29.88V77H218.75V29.88ZM238.13 63.32V42.04H232.05V64.08Q232.05 70.31 235.32 74.04Q238.58 77.76 244.06 77.76Q247.55 77.76 250.14 76.2Q252.72 74.64 254.47 71.53V77H260.55V42.04H254.47V63.32Q254.47 65.9 253.37 67.88Q252.26 69.86 250.25 70.96Q248.24 72.06 245.58 72.06Q241.93 72.06 240.03 69.78Q238.13 67.5 238.13 63.32ZM279.55 42.04H273.47V77H279.55ZM290.11 48.73 293.46 43.71Q292.09 42.27 290.45 41.77Q288.82 41.28 286.92 41.28Q284.49 41.28 282.13 43.18Q279.78 45.08 278.29 48.31Q276.81 51.54 276.81 55.72H279.55Q279.55 53.21 280.04 51.24Q280.54 49.26 281.83 48.12Q283.12 46.98 285.4 46.98Q286.92 46.98 287.91 47.4Q288.9 47.82 290.11 48.73ZM313.44 77.76Q319.07 77.76 323.21 75.52Q327.35 73.28 330.09 68.87L325.15 65.75Q323.25 68.94 320.51 70.5Q317.78 72.06 314.2 72.06Q310.63 72.06 308.12 70.54Q305.62 69.02 304.32 66.13Q303.03 63.24 303.03 59.14Q303.11 55.11 304.44 52.34Q305.77 49.56 308.24 48.08Q310.71 46.6 314.2 46.6Q317.17 46.6 319.37 47.89Q321.58 49.18 322.83 51.46Q324.08 53.74 324.08 56.86Q324.08 57.39 323.86 58.19Q323.63 58.99 323.4 59.37L325.83 55.87H300.75V61.04H330.62Q330.62 60.89 330.66 60.32Q330.7 59.75 330.7 59.22Q330.7 53.67 328.72 49.64Q326.74 45.61 323.06 43.45Q319.37 41.28 314.2 41.28Q309.04 41.28 305.12 43.56Q301.21 45.84 299.04 49.94Q296.88 54.05 296.88 59.52Q296.88 64.92 298.97 69.02Q301.06 73.12 304.82 75.44Q308.58 77.76 313.44 77.76ZM342.93 60.89 337.76 64.38Q339.51 67.88 342.29 70.96Q345.06 74.04 348.75 75.9Q352.43 77.76 356.76 77.76Q359.96 77.76 362.88 76.7Q365.81 75.63 368.13 73.66Q370.44 71.68 371.77 68.87Q373.1 66.06 373.1 62.56Q373.1 58.91 371.81 56.29Q370.52 53.67 368.51 51.81Q366.49 49.94 364.14 48.73Q361.78 47.51 359.65 46.75Q355.02 45.16 352.32 43.52Q349.62 41.89 348.48 40.03Q347.34 38.16 347.34 35.96Q347.34 33.38 349.32 31.29Q351.29 29.2 355.62 29.2Q358.74 29.2 360.91 30.41Q363.07 31.63 364.59 33.53Q366.11 35.43 367.1 37.4L372.65 34.21Q371.36 31.4 369.08 28.85Q366.8 26.31 363.57 24.67Q360.34 23.04 356 23.04Q351.52 23.04 348.02 24.83Q344.53 26.61 342.55 29.73Q340.58 32.84 340.58 36.8Q340.58 40.44 341.98 42.95Q343.39 45.46 345.59 47.17Q347.8 48.88 350.23 49.98Q352.66 51.08 354.64 51.77Q357.68 52.83 360.37 54.16Q363.07 55.49 364.74 57.62Q366.42 59.75 366.42 63.32Q366.42 66.97 363.83 69.32Q361.25 71.68 356.99 71.68Q353.8 71.68 351.29 70.31Q348.78 68.94 346.77 66.51Q344.76 64.08 342.93 60.89ZM380.7 59.52Q380.7 64.76 383.1 68.91Q385.49 73.05 389.6 75.4Q393.7 77.76 398.79 77.76Q403.96 77.76 408.03 75.4Q412.09 73.05 414.49 68.91Q416.88 64.76 416.88 59.52Q416.88 54.2 414.49 50.1Q412.09 45.99 408.03 43.64Q403.96 41.28 398.79 41.28Q393.7 41.28 389.6 43.64Q385.49 45.99 383.1 50.1Q380.7 54.2 380.7 59.52ZM386.86 59.52Q386.86 55.87 388.42 53.02Q389.98 50.17 392.67 48.58Q395.37 46.98 398.79 46.98Q402.21 46.98 404.91 48.58Q407.61 50.17 409.17 53.02Q410.72 55.87 410.72 59.52Q410.72 63.17 409.17 65.98Q407.61 68.79 404.91 70.43Q402.21 72.06 398.79 72.06Q395.37 72.06 392.67 70.43Q389.98 68.79 388.42 65.98Q386.86 63.17 386.86 59.52ZM429.5 59.52Q429.5 55.87 431.05 53.02Q432.61 50.17 435.31 48.58Q438.01 46.98 441.43 46.98Q444.24 46.98 446.71 47.85Q449.18 48.73 451 50.17Q452.83 51.62 453.59 53.36V45.76Q451.76 43.64 448.38 42.46Q445 41.28 441.43 41.28Q436.34 41.28 432.23 43.64Q428.13 45.99 425.73 50.1Q423.34 54.2 423.34 59.52Q423.34 64.76 425.73 68.91Q428.13 73.05 432.23 75.4Q436.34 77.76 441.43 77.76Q445 77.76 448.38 76.58Q451.76 75.4 453.59 73.28V65.68Q452.83 67.35 451 68.83Q449.18 70.31 446.71 71.19Q444.24 72.06 441.43 72.06Q438.01 72.06 435.31 70.43Q432.61 68.79 431.05 65.98Q429.5 63.17 429.5 59.52ZM464.23 17.72V77H470.31V17.72ZM483.23 42.04 468.03 56.48 484.75 77H492.35L475.63 56.48L490.83 42.04ZM511.96 77.76Q517.58 77.76 521.72 75.52Q525.86 73.28 528.6 68.87L523.66 65.75Q521.76 68.94 519.02 70.5Q516.29 72.06 512.72 72.06Q509.14 72.06 506.64 70.54Q504.13 69.02 502.84 66.13Q501.54 63.24 501.54 59.14Q501.62 55.11 502.95 52.34Q504.28 49.56 506.75 48.08Q509.22 46.6 512.72 46.6Q515.68 46.6 517.88 47.89Q520.09 49.18 521.34 51.46Q522.6 53.74 522.6 56.86Q522.6 57.39 522.37 58.19Q522.14 58.99 521.91 59.37L524.34 55.87H499.26V61.04H529.13Q529.13 60.89 529.17 60.32Q529.21 59.75 529.21 59.22Q529.21 53.67 527.23 49.64Q525.26 45.61 521.57 43.45Q517.88 41.28 512.72 41.28Q507.55 41.28 503.63 43.56Q499.72 45.84 497.55 49.94Q495.39 54.05 495.39 59.52Q495.39 64.92 497.48 69.02Q499.57 73.12 503.33 75.44Q507.09 77.76 511.96 77.76ZM533.77 42.04V47.74H551.25V42.04ZM539.47 29.88V77H545.55V29.88Z" />
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <div class="status-line">Coming soon</div>
+      <h1>Orthopaedic soft-tissue fixation, in development</h1>
+      <p class="lead">
+        SutureSocket™ is a new orthopaedic medical device currently in development. Further information will be published here once patent filing is complete.
+      </p>
+    </main>
+
+    <footer>
+      <p>SutureSocket is in development and is not approved or cleared for clinical use.</p>
+      <p class="copyright">© 2026 SutureSocket.</p>
+    </footer>
+  </div>
+</body>
+</html>
