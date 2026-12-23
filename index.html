@@ -26,7 +26,7 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       margin: 0;
     }
 
@@ -50,7 +50,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 48px;
+      gap: 44px;
       overflow: hidden;
     }
 
@@ -73,17 +73,10 @@
       display: block;
     }
 
-    .crosshair {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
     header, main, footer {
       position: relative;
       z-index: 1;
-      max-width: 560px;
+      max-width: 540px;
     }
 
     /* Official reversed small logo (184 px wide, under 300 px threshold — solid symbol, no TM) */
@@ -103,7 +96,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      padding: 16px 0;
+      padding: 12px 0;
     }
 
     .status-line {
@@ -144,6 +137,133 @@
       text-wrap: pretty;
     }
 
+    /* Minimalist Enquiry Toggle & Form */
+    .actions {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background-color: var(--white);
+      color: var(--indigo);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--sky);
+      color: var(--indigo);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 3px;
+    }
+
+    .enquiry-panel {
+      display: none;
+      margin-top: 8px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      max-width: 460px;
+    }
+
+    .enquiry-panel.is-open {
+      display: block;
+    }
+
+    .enquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .form-status {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--sky);
+    }
+
+    .form-status.is-error {
+      color: var(--amber);
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     footer {
       padding-top: 20px;
       border-top: 1px solid var(--rule);
@@ -170,7 +290,7 @@
         height: 440px;
         right: -190px;
         top: 52%;
-        opacity: 0.24;
+        opacity: 0.22;
       }
     }
 
@@ -181,11 +301,14 @@
       .brand-logo {
         width: 156px;
       }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
       .symbol-backdrop {
         width: 340px;
         height: 340px;
         right: -160px;
-        opacity: 0.18;
+        opacity: 0.16;
       }
     }
   </style>
@@ -195,10 +318,8 @@
     <!-- Large cropped official SutureSocket symbol (Guidelines p.1 & p.10) -->
     <div class="symbol-backdrop" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -62 124 124">
-        <!-- Subtle engineering centreline crosshairs (Guidelines cover p.1) -->
         <line x1="-62" y1="0" x2="62" y2="0" stroke="#38BDF8" stroke-width="0.35" stroke-dasharray="4 2 0.8 2" opacity="0.28" />
         <line x1="0" y1="-62" x2="0" y2="62" stroke="#38BDF8" stroke-width="0.35" stroke-dasharray="4 2 0.8 2" opacity="0.28" />
-        <!-- Official detailed symbol artwork -->
         <g transform="rotate(-30)">
           <circle r="48.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
           <path fill="none" stroke="#38BDF8" stroke-width="1.25" d="M21.5 -37.24A43 43 0 1 1 -37.24 -21.5" />
@@ -228,6 +349,40 @@
       <p class="lead">
         SutureSocket™ is a new orthopaedic medical device currently in development. Further information will be published here once patent filing is complete.
       </p>
+
+      <div class="actions">
+        <button type="button" class="btn" id="toggleEnquiryBtn" aria-expanded="false" aria-controls="enquiryPanel">
+          Enquire
+        </button>
+      </div>
+
+      <div class="enquiry-panel" id="enquiryPanel">
+        <form class="enquiry-form" id="enquiryForm" novalidate>
+          <!-- Honeypot spam trap -->
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+
+          <div class="field-row">
+            <div class="field">
+              <label for="enqName">Name</label>
+              <input type="text" id="enqName" name="name" required autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="enqEmail">Email</label>
+              <input type="email" id="enqEmail" name="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="enqMessage">Message</label>
+            <textarea id="enqMessage" name="message" rows="3" required placeholder="How can we help?"></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn" id="submitEnquiryBtn">Send enquiry</button>
+            <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
     </main>
 
     <footer>
@@ -235,5 +390,84 @@
       <p class="copyright">© 2026 SutureSocket.</p>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Opaque Web3Forms relay key — keeps the destination inbox completely hidden server-side.
+      // Replace with your UUID from https://web3forms.com/#start
+      const WEB3FORMS_ACCESS_KEY = "REPLACE_WITH_WEB3FORMS_ACCESS_KEY";
+
+      const toggleBtn = document.getElementById("toggleEnquiryBtn");
+      const panel = document.getElementById("enquiryPanel");
+      const form = document.getElementById("enquiryForm");
+      const submitBtn = document.getElementById("submitEnquiryBtn");
+      const statusEl = document.getElementById("formStatus");
+
+      toggleBtn.addEventListener("click", function () {
+        const open = panel.classList.toggle("is-open");
+        toggleBtn.setAttribute("aria-expanded", String(open));
+        toggleBtn.textContent = open ? "Close" : "Enquire";
+        if (open) {
+          document.getElementById("enqName").focus();
+        }
+      });
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        statusEl.classList.remove("is-error");
+
+        if (!form.checkValidity()) {
+          statusEl.classList.add("is-error");
+          statusEl.textContent = "Please complete all fields with a valid email address.";
+          return;
+        }
+
+        if (WEB3FORMS_ACCESS_KEY === "REPLACE_WITH_WEB3FORMS_ACCESS_KEY") {
+          statusEl.classList.add("is-error");
+          statusEl.textContent = "Enquiry relay key not configured yet.";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+        statusEl.textContent = "";
+
+        try {
+          const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: "New SutureSocket website enquiry",
+            from_name: "SutureSocket Website",
+            name: document.getElementById("enqName").value.trim(),
+            email: document.getElementById("enqEmail").value.trim(),
+            message: document.getElementById("enqMessage").value.trim(),
+            botcheck: form.elements.botcheck.checked
+          };
+
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            form.reset();
+            statusEl.textContent = "Thank you. Your enquiry has been sent.";
+          } else {
+            statusEl.classList.add("is-error");
+            statusEl.textContent = "Could not send enquiry. Please try again shortly.";
+          }
+        } catch (_err) {
+          statusEl.classList.add("is-error");
+          statusEl.textContent = "Network error. Please try again shortly.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send enquiry";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
