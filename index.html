@@ -1,472 +1,809 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SutureSocket™ — Coming soon</title>
-  <meta name="description" content="SutureSocket™ is an orthopaedic medical device currently in development." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg transform='rotate(-30)'%3E%3Cpath fill='%230C1E35' fill-rule='evenodd' d='M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z'/%3E%3Cpath d='M-15 0H15' fill='none' stroke='%230284C7' stroke-width='11' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@400;500&display=swap" />
-  <style>
-    /* Brand palette — SutureSocket Brand Guidelines v2 */
-    :root {
-      --indigo: #0C1E35;
-      --sky: #38BDF8;
-      --amber: #F59E0B;
-      --white: #FFFFFF;
-      --muted: rgba(255, 255, 255, 0.72);
-      --rule: rgba(56, 189, 248, 0.24);
-      --gutter: clamp(24px, 5vw, 76px);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SutureSocket</title>
+<meta name="description" content="SutureSocket is a development-stage suture button designed to screw into an empty locking plate hole, in five sizes from 2.0 to 5.0 mm.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Colours: Engineering Indigo, Technical Cerulean, Luminous Sky, Witness-Tick Amber, Precision Ice Sky */
+:root{--indigo:#0C1E35;--cerulean:#0284C7;--sky:#38BDF8;--amber:#F59E0B;--ice:#F0F9FF;--gut:clamp(20px,4.5vw,72px);--bar:72px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--indigo);color:#fff;font:400 17px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Jost,"Century Gothic",sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,78px)}
+h2{font-size:clamp(32px,3.9vw,56px)}
+p{margin:0;max-width:33em;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:2px}
+.light :focus-visible{outline-color:var(--cerulean)}
+.skip{position:fixed;left:12px;top:-60px;z-index:20;background:#fff;color:var(--indigo);padding:12px 16px}
+.skip:focus{top:12px}
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+#ground{position:fixed;inset:0;z-index:0;background:var(--indigo)}
+#ground::after{content:"";position:absolute;inset:0;background:var(--ice);opacity:var(--light,0)}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(transparent var(--fade,44px),#000 calc(var(--fade,44px) + 60px));mask-image:linear-gradient(transparent var(--fade,44px),#000 calc(var(--fade,44px) + 60px))}
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#labels div{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font:500 20px/1.25 Jost,"Century Gothic",sans-serif;opacity:0;will-change:transform}
+#labels small{display:block;font:400 14px/1.4 Inter,Arial,sans-serif}
 
-    html, body {
-      min-height: 100%;
-      margin: 0;
-    }
+header{position:fixed;z-index:10;inset:0 0 auto;height:var(--bar);padding:0 var(--gut);display:flex;align-items:center;justify-content:space-between;color:#fff;transition:color .3s}
+header.away{visibility:hidden}
+header.light{color:var(--indigo)}
+.logo{position:relative;display:block;width:191px;height:44px;flex:none}
+.logo svg{position:absolute;left:0;top:50%;width:191px;height:auto;transform:translateY(-50%);transition:opacity .3s}
+.logo .on-light,.light .logo .on-dark{opacity:0}.light .logo .on-light{opacity:1}
+nav{display:flex;gap:4px;font-size:15px}
+nav a{text-decoration:none;padding:11px 12px;border-bottom:2px solid transparent}
+nav a:hover{border-color:currentColor}nav a[aria-current]{border-color:var(--amber)}.light nav a[aria-current]{border-color:var(--cerulean)}
 
-    body {
-      background-color: var(--indigo);
-      color: var(--white);
-      font-family: "Inter", Arial, sans-serif;
-      font-weight: 400;
-      font-size: 17px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-    }
+main{position:relative;z-index:3}
+.step{height:185vh;height:185svh}
+.step:last-of-type{height:165vh;height:165svh}
+.panel{padding:calc(var(--bar) + 24px) var(--gut) 40px;display:flex;flex-direction:column;gap:22px}
+.js .panel{position:fixed;inset:0;height:100vh;height:100svh;opacity:0;visibility:hidden;pointer-events:none}
+.side .panel{justify-content:center;width:min(47vw,720px)}
+.top .panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,96px);align-content:start;align-items:start;padding-top:calc(var(--bar) + 5vh)}
+.top .panel p{padding-top:.5em}
+.on-white{color:var(--indigo)}
+.hint{font-size:15px;display:flex;align-items:center;gap:12px;margin-top:12px}
+.hint::before{content:"";width:2px;height:40px;background:var(--amber);transform-origin:top}
+@media(prefers-reduced-motion:no-preference){.hint::before{animation:draw 2.4s ease-in-out infinite}@keyframes draw{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1)}}}
+.note{font-size:14px}
 
-    .page {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: clamp(28px, 4.5vh, 52px) var(--gutter);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 44px;
-      overflow: hidden;
-    }
+#range{position:relative;z-index:5;background:var(--indigo);color:#fff;overflow:hidden;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 5vh) var(--gut) 32px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+#range .big{position:absolute;left:calc(var(--gut) + 640px);top:50%;width:max(60vw,110vh);transform:translateY(-50%)}
+#range .big svg{width:100%;height:auto}
+.tbl{position:relative;width:min(100%,540px)}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid rgba(56,189,248,.35);font-weight:400}
+thead th{font-weight:600;font-size:15px}
+tbody th{font:400 28px/1.1 Jost,"Century Gothic",sans-serif;white-space:nowrap}
+.tbl p{margin-top:24px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.docs a{color:#fff;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;text-decoration:none;font:400 21px/1.2 Jost,"Century Gothic",sans-serif}
+.docs a span{text-decoration:underline;text-decoration-color:var(--sky,#38BDF8);text-underline-offset:.25em}
+.docs img{width:92px;height:auto;display:block;outline:1px solid #64748B}
+footer{position:relative;font-size:14px;display:grid;gap:8px}
+footer p{max-width:540px}footer .status{font-weight:600}
+#nogl{display:none}
+.nogl #nogl{display:block;position:fixed;z-index:1;right:-12vw;top:50%;width:62vw;transform:translateY(-50%);opacity:.14}
+.nogl #nogl svg{width:100%;height:auto}.nogl #scene,.nogl #labels{display:none}
 
-    /* Large cropped architectural symbol carrying the layout (Guidelines p.1 & p.10) */
-    .symbol-backdrop {
-      position: absolute;
-      right: clamp(-360px, -18vw, -180px);
-      top: 50%;
-      width: min(86vh, 760px);
-      height: min(86vh, 760px);
-      transform: translateY(-50%);
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-    }
-
-    .symbol-backdrop svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-      max-width: 540px;
-    }
-
-    /* Official reversed small logo (184 px wide, under 300 px threshold — solid symbol, no TM) */
-    .brand-logo {
-      display: inline-block;
-      width: 184px;
-      height: auto;
-    }
-
-    .brand-logo svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      padding: 12px 0;
-    }
-
-    .status-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: "Inter", Arial, sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--sky);
-    }
-
-    .status-line::before {
-      content: "";
-      width: 2px;
-      height: 20px;
-      background-color: var(--amber);
-      flex: none;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: "Jost", "Century Gothic", sans-serif;
-      font-weight: 400;
-      font-size: clamp(36px, 4.8vw, 62px);
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      color: var(--white);
-      text-wrap: balance;
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 34em;
-      font-size: 17px;
-      line-height: 1.5;
-      color: var(--muted);
-      text-wrap: pretty;
-    }
-
-    /* Minimalist Enquiry Toggle & Form */
-    .actions {
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 24px;
-      border: 1px solid transparent;
-      border-radius: 4px;
-      background-color: var(--white);
-      color: var(--indigo);
-      font-family: "Inter", Arial, sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
-    }
-
-    .btn:hover {
-      background-color: var(--sky);
-      color: var(--indigo);
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: default;
-    }
-
-    .btn:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--sky);
-      outline-offset: 3px;
-    }
-
-    .enquiry-panel {
-      display: none;
-      margin-top: 8px;
-      padding-top: 22px;
-      border-top: 1px solid var(--rule);
-      max-width: 460px;
-    }
-
-    .enquiry-panel.is-open {
-      display: block;
-    }
-
-    .enquiry-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid rgba(56, 189, 248, 0.30);
-      border-radius: 4px;
-      background-color: rgba(255, 255, 255, 0.05);
-      color: var(--white);
-      font-family: "Inter", Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.5;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: rgba(255, 255, 255, 0.42);
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--sky);
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .form-footer {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .form-status {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--sky);
-    }
-
-    .form-status.is-error {
-      color: var(--amber);
-    }
-
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    footer {
-      padding-top: 20px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    footer p {
-      margin: 0;
-    }
-
-    .copyright {
-      color: var(--white);
-      font-weight: 400;
-    }
-
-    @media (max-width: 900px) {
-      .symbol-backdrop {
-        width: 440px;
-        height: 440px;
-        right: -190px;
-        top: 52%;
-        opacity: 0.22;
-      }
-    }
-
-    @media (max-width: 540px) {
-      body {
-        font-size: 16px;
-      }
-      .brand-logo {
-        width: 156px;
-      }
-      .field-row {
-        grid-template-columns: 1fr;
-      }
-      .symbol-backdrop {
-        width: 340px;
-        height: 340px;
-        right: -160px;
-        opacity: 0.16;
-      }
-    }
-  </style>
+@media(max-width:920px){nav{font-size:14px;gap:0}nav a{padding-inline:7px}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ nav{display:none}
+ body{font-size:16px}
+ h1{font-size:clamp(34px,9.6vw,60px)}h2{font-size:clamp(28px,7.6vw,46px)}
+ .side .panel,.top .panel{display:flex;width:auto;justify-content:flex-start;gap:14px;padding-top:calc(var(--bar) + 8px)}
+ .top .panel p{padding-top:0}
+ .hint{display:none}
+ .docs a{grid-template-columns:72px 1fr;gap:12px;font-size:18px}.docs img{width:72px}
+ th,td{padding-right:10px;font-size:15px}tbody th{font-size:23px}thead th{font-size:14px;white-space:nowrap}
+ #labels div{font-size:17px}#labels small{font-size:13px}
+ #range{padding-top:88px}#range .big{display:none;}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-  <div class="page">
-    <!-- Large cropped official SutureSocket symbol (Guidelines p.1 & p.10) -->
-    <div class="symbol-backdrop" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -62 124 124">
-        <line x1="-62" y1="0" x2="62" y2="0" stroke="#38BDF8" stroke-width="0.35" stroke-dasharray="4 2 0.8 2" opacity="0.28" />
-        <line x1="0" y1="-62" x2="0" y2="62" stroke="#38BDF8" stroke-width="0.35" stroke-dasharray="4 2 0.8 2" opacity="0.28" />
-        <g transform="rotate(-30)">
-          <circle r="48.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
-          <path fill="none" stroke="#38BDF8" stroke-width="1.25" d="M21.5 -37.24A43 43 0 1 1 -37.24 -21.5" />
-          <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" d="M28.91 -5.4A5.61 5.61 0 0 1 28.91 5.4A14.01 14.01 0 0 0 19.13 22.34A5.61 5.61 0 0 1 9.78 27.74A14.01 14.01 0 0 0 -9.78 27.74A5.61 5.61 0 0 1 -19.13 22.34A14.01 14.01 0 0 0 -28.91 5.4A5.61 5.61 0 0 1 -28.91 -5.4A14.01 14.01 0 0 0 -19.13 -22.34A5.61 5.61 0 0 1 -9.78 -27.74A14.01 14.01 0 0 0 9.78 -27.74A5.61 5.61 0 0 1 19.13 -22.34A14.01 14.01 0 0 0 28.91 -5.4Z" />
-          <path fill="none" stroke="#38BDF8" stroke-width="1.35" stroke-linejoin="round" d="M-3.75 -12.45A13 13 0 0 0 -3.75 12.45V3H3.75V12.45A13 13 0 0 0 3.75 -12.45V-3H-3.75Z" />
-        </g>
-      </svg>
-    </div>
+<a class="skip" href="#range">Skip the animation</a>
+<div id="ground"></div>
+<div id="nogl" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-50 -50 100 100" role="img" aria-label="SutureSocket symbol" style="display:block"><g transform="rotate(-30)"><circle r="48.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><path fill="none" stroke="#38BDF8" stroke-width="1.5" d="M21.5 -37.24A43 43 0 1 1 -37.24 -21.5"/><path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" d="M28.91 -5.4A5.61 5.61 0 0 1 28.91 5.4A14.01 14.01 0 0 0 19.13 22.34A5.61 5.61 0 0 1 9.78 27.74A14.01 14.01 0 0 0 -9.78 27.74A5.61 5.61 0 0 1 -19.13 22.34A14.01 14.01 0 0 0 -28.91 5.4A5.61 5.61 0 0 1 -28.91 -5.4A14.01 14.01 0 0 0 -19.13 -22.34A5.61 5.61 0 0 1 -9.78 -27.74A14.01 14.01 0 0 0 9.78 -27.74A5.61 5.61 0 0 1 19.13 -22.34A14.01 14.01 0 0 0 28.91 -5.4Z"/><path fill="#38BDF8" d="M-3.75 -12.45A13 13 0 0 0 -3.75 12.45V3H3.75V12.45A13 13 0 0 0 3.75 -12.45V-3H-3.75Z"/></g></svg></div>
+<canvas id="scene" role="img" aria-label="3D render of the SutureSocket driver and buttons, which changes as you scroll"></canvas>
+<div id="labels" aria-hidden="true"></div>
 
-    <header>
-      <div class="brand-logo" role="img" aria-label="SutureSocket">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 555.63 104" aria-hidden="true">
-          <g transform="translate(50 50) scale(1)">
-            <g transform="rotate(-30)">
-              <path fill="#FFFFFF" fill-rule="evenodd" d="M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z" />
-              <path d="M-15 0H15" fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" />
-            </g>
-          </g>
-          <path fill="#FFFFFF" d="M130.06 60.89 124.89 64.38Q126.64 67.88 129.41 70.96Q132.18 74.04 135.87 75.9Q139.56 77.76 143.89 77.76Q147.08 77.76 150.01 76.7Q152.93 75.63 155.25 73.66Q157.57 71.68 158.9 68.87Q160.23 66.06 160.23 62.56Q160.23 58.91 158.94 56.29Q157.64 53.67 155.63 51.81Q153.62 49.94 151.26 48.73Q148.9 47.51 146.78 46.75Q142.14 45.16 139.44 43.52Q136.74 41.89 135.6 40.03Q134.46 38.16 134.46 35.96Q134.46 33.38 136.44 31.29Q138.42 29.2 142.75 29.2Q145.86 29.2 148.03 30.41Q150.2 31.63 151.72 33.53Q153.24 35.43 154.22 37.4L159.77 34.21Q158.48 31.4 156.2 28.85Q153.92 26.31 150.69 24.67Q147.46 23.04 143.13 23.04Q138.64 23.04 135.15 24.83Q131.65 26.61 129.68 29.73Q127.7 32.84 127.7 36.8Q127.7 40.44 129.11 42.95Q130.51 45.46 132.72 47.17Q134.92 48.88 137.35 49.98Q139.78 51.08 141.76 51.77Q144.8 52.83 147.5 54.16Q150.2 55.49 151.87 57.62Q153.54 59.75 153.54 63.32Q153.54 66.97 150.96 69.32Q148.37 71.68 144.12 71.68Q140.92 71.68 138.42 70.31Q135.91 68.94 133.89 66.51Q131.88 64.08 130.06 60.89ZM176.95 63.32V42.04H170.87V64.08Q170.87 70.31 174.14 74.04Q177.4 77.76 182.88 77.76Q186.37 77.76 188.96 76.2Q191.54 74.64 193.29 71.53V77H199.37V42.04H193.29V63.32Q193.29 65.9 192.19 67.88Q191.08 69.86 189.07 70.96Q187.06 72.06 184.4 72.06Q180.75 72.06 178.85 69.78Q176.95 67.5 176.95 63.32ZM206.97 42.04V47.74H224.45V42.04ZM212.67 29.88V77H218.75V29.88ZM238.13 63.32V42.04H232.05V64.08Q232.05 70.31 235.32 74.04Q238.58 77.76 244.06 77.76Q247.55 77.76 250.14 76.2Q252.72 74.64 254.47 71.53V77H260.55V42.04H254.47V63.32Q254.47 65.9 253.37 67.88Q252.26 69.86 250.25 70.96Q248.24 72.06 245.58 72.06Q241.93 72.06 240.03 69.78Q238.13 67.5 238.13 63.32ZM279.55 42.04H273.47V77H279.55ZM290.11 48.73 293.46 43.71Q292.09 42.27 290.45 41.77Q288.82 41.28 286.92 41.28Q284.49 41.28 282.13 43.18Q279.78 45.08 278.29 48.31Q276.81 51.54 276.81 55.72H279.55Q279.55 53.21 280.04 51.24Q280.54 49.26 281.83 48.12Q283.12 46.98 285.4 46.98Q286.92 46.98 287.91 47.4Q288.9 47.82 290.11 48.73ZM313.44 77.76Q319.07 77.76 323.21 75.52Q327.35 73.28 330.09 68.87L325.15 65.75Q323.25 68.94 320.51 70.5Q317.78 72.06 314.2 72.06Q310.63 72.06 308.12 70.54Q305.62 69.02 304.32 66.13Q303.03 63.24 303.03 59.14Q303.11 55.11 304.44 52.34Q305.77 49.56 308.24 48.08Q310.71 46.6 314.2 46.6Q317.17 46.6 319.37 47.89Q321.58 49.18 322.83 51.46Q324.08 53.74 324.08 56.86Q324.08 57.39 323.86 58.19Q323.63 58.99 323.4 59.37L325.83 55.87H300.75V61.04H330.62Q330.62 60.89 330.66 60.32Q330.7 59.75 330.7 59.22Q330.7 53.67 328.72 49.64Q326.74 45.61 323.06 43.45Q319.37 41.28 314.2 41.28Q309.04 41.28 305.12 43.56Q301.21 45.84 299.04 49.94Q296.88 54.05 296.88 59.52Q296.88 64.92 298.97 69.02Q301.06 73.12 304.82 75.44Q308.58 77.76 313.44 77.76ZM342.93 60.89 337.76 64.38Q339.51 67.88 342.29 70.96Q345.06 74.04 348.75 75.9Q352.43 77.76 356.76 77.76Q359.96 77.76 362.88 76.7Q365.81 75.63 368.13 73.66Q370.44 71.68 371.77 68.87Q373.1 66.06 373.1 62.56Q373.1 58.91 371.81 56.29Q370.52 53.67 368.51 51.81Q366.49 49.94 364.14 48.73Q361.78 47.51 359.65 46.75Q355.02 45.16 352.32 43.52Q349.62 41.89 348.48 40.03Q347.34 38.16 347.34 35.96Q347.34 33.38 349.32 31.29Q351.29 29.2 355.62 29.2Q358.74 29.2 360.91 30.41Q363.07 31.63 364.59 33.53Q366.11 35.43 367.1 37.4L372.65 34.21Q371.36 31.4 369.08 28.85Q366.8 26.31 363.57 24.67Q360.34 23.04 356 23.04Q351.52 23.04 348.02 24.83Q344.53 26.61 342.55 29.73Q340.58 32.84 340.58 36.8Q340.58 40.44 341.98 42.95Q343.39 45.46 345.59 47.17Q347.8 48.88 350.23 49.98Q352.66 51.08 354.64 51.77Q357.68 52.83 360.37 54.16Q363.07 55.49 364.74 57.62Q366.42 59.75 366.42 63.32Q366.42 66.97 363.83 69.32Q361.25 71.68 356.99 71.68Q353.8 71.68 351.29 70.31Q348.78 68.94 346.77 66.51Q344.76 64.08 342.93 60.89ZM380.7 59.52Q380.7 64.76 383.1 68.91Q385.49 73.05 389.6 75.4Q393.7 77.76 398.79 77.76Q403.96 77.76 408.03 75.4Q412.09 73.05 414.49 68.91Q416.88 64.76 416.88 59.52Q416.88 54.2 414.49 50.1Q412.09 45.99 408.03 43.64Q403.96 41.28 398.79 41.28Q393.7 41.28 389.6 43.64Q385.49 45.99 383.1 50.1Q380.7 54.2 380.7 59.52ZM386.86 59.52Q386.86 55.87 388.42 53.02Q389.98 50.17 392.67 48.58Q395.37 46.98 398.79 46.98Q402.21 46.98 404.91 48.58Q407.61 50.17 409.17 53.02Q410.72 55.87 410.72 59.52Q410.72 63.17 409.17 65.98Q407.61 68.79 404.91 70.43Q402.21 72.06 398.79 72.06Q395.37 72.06 392.67 70.43Q389.98 68.79 388.42 65.98Q386.86 63.17 386.86 59.52ZM429.5 59.52Q429.5 55.87 431.05 53.02Q432.61 50.17 435.31 48.58Q438.01 46.98 441.43 46.98Q444.24 46.98 446.71 47.85Q449.18 48.73 451 50.17Q452.83 51.62 453.59 53.36V45.76Q451.76 43.64 448.38 42.46Q445 41.28 441.43 41.28Q436.34 41.28 432.23 43.64Q428.13 45.99 425.73 50.1Q423.34 54.2 423.34 59.52Q423.34 64.76 425.73 68.91Q428.13 73.05 432.23 75.4Q436.34 77.76 441.43 77.76Q445 77.76 448.38 76.58Q451.76 75.4 453.59 73.28V65.68Q452.83 67.35 451 68.83Q449.18 70.31 446.71 71.19Q444.24 72.06 441.43 72.06Q438.01 72.06 435.31 70.43Q432.61 68.79 431.05 65.98Q429.5 63.17 429.5 59.52ZM464.23 17.72V77H470.31V17.72ZM483.23 42.04 468.03 56.48 484.75 77H492.35L475.63 56.48L490.83 42.04ZM511.96 77.76Q517.58 77.76 521.72 75.52Q525.86 73.28 528.6 68.87L523.66 65.75Q521.76 68.94 519.02 70.5Q516.29 72.06 512.72 72.06Q509.14 72.06 506.64 70.54Q504.13 69.02 502.84 66.13Q501.54 63.24 501.54 59.14Q501.62 55.11 502.95 52.34Q504.28 49.56 506.75 48.08Q509.22 46.6 512.72 46.6Q515.68 46.6 517.88 47.89Q520.09 49.18 521.34 51.46Q522.6 53.74 522.6 56.86Q522.6 57.39 522.37 58.19Q522.14 58.99 521.91 59.37L524.34 55.87H499.26V61.04H529.13Q529.13 60.89 529.17 60.32Q529.21 59.75 529.21 59.22Q529.21 53.67 527.23 49.64Q525.26 45.61 521.57 43.45Q517.88 41.28 512.72 41.28Q507.55 41.28 503.63 43.56Q499.72 45.84 497.55 49.94Q495.39 54.05 495.39 59.52Q495.39 64.92 497.48 69.02Q499.57 73.12 503.33 75.44Q507.09 77.76 511.96 77.76ZM533.77 42.04V47.74H551.25V42.04ZM539.47 29.88V77H545.55V29.88Z" />
-        </svg>
-      </div>
-    </header>
+<header>
+ <a class="logo" href="#top" aria-label="SutureSocket, back to the start"><span class="on-dark"><svg xmlns="http://www.w3.org/2000/svg" width="1207.0" height="208" viewBox="-2 -2 603.5 104" role="img" aria-label="SutureSocket logo" style="display:block"><g transform="translate(50 50) scale(1)"><g transform="rotate(-30)"><path fill="#FFFFFF" fill-rule="evenodd" d="M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z"/><path d="M-15 0H15" fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round"/></g></g><path fill="#FFFFFF" d="M130.06 60.89 124.89 64.38Q126.64 67.88 129.41 70.96Q132.18 74.04 135.87 75.9Q139.56 77.76 143.89 77.76Q147.08 77.76 150.01 76.7Q152.93 75.63 155.25 73.66Q157.57 71.68 158.9 68.87Q160.23 66.06 160.23 62.56Q160.23 58.91 158.94 56.29Q157.64 53.67 155.63 51.81Q153.62 49.94 151.26 48.73Q148.9 47.51 146.78 46.75Q142.14 45.16 139.44 43.52Q136.74 41.89 135.6 40.03Q134.46 38.16 134.46 35.96Q134.46 33.38 136.44 31.29Q138.42 29.2 142.75 29.2Q145.86 29.2 148.03 30.41Q150.2 31.63 151.72 33.53Q153.24 35.43 154.22 37.4L159.77 34.21Q158.48 31.4 156.2 28.85Q153.92 26.31 150.69 24.67Q147.46 23.04 143.13 23.04Q138.64 23.04 135.15 24.83Q131.65 26.61 129.68 29.73Q127.7 32.84 127.7 36.8Q127.7 40.44 129.11 42.95Q130.51 45.46 132.72 47.17Q134.92 48.88 137.35 49.98Q139.78 51.08 141.76 51.77Q144.8 52.83 147.5 54.16Q150.2 55.49 151.87 57.62Q153.54 59.75 153.54 63.32Q153.54 66.97 150.96 69.32Q148.37 71.68 144.12 71.68Q140.92 71.68 138.42 70.31Q135.91 68.94 133.89 66.51Q131.88 64.08 130.06 60.89ZM176.95 63.32V42.04H170.87V64.08Q170.87 70.31 174.14 74.04Q177.4 77.76 182.88 77.76Q186.37 77.76 188.96 76.2Q191.54 74.64 193.29 71.53V77H199.37V42.04H193.29V63.32Q193.29 65.9 192.19 67.88Q191.08 69.86 189.07 70.96Q187.06 72.06 184.4 72.06Q180.75 72.06 178.85 69.78Q176.95 67.5 176.95 63.32ZM206.97 42.04V47.74H224.45V42.04ZM212.67 29.88V77H218.75V29.88ZM238.13 63.32V42.04H232.05V64.08Q232.05 70.31 235.32 74.04Q238.58 77.76 244.06 77.76Q247.55 77.76 250.14 76.2Q252.72 74.64 254.47 71.53V77H260.55V42.04H254.47V63.32Q254.47 65.9 253.37 67.88Q252.26 69.86 250.25 70.96Q248.24 72.06 245.58 72.06Q241.93 72.06 240.03 69.78Q238.13 67.5 238.13 63.32ZM279.55 42.04H273.47V77H279.55ZM290.11 48.73 293.46 43.71Q292.09 42.27 290.45 41.77Q288.82 41.28 286.92 41.28Q284.49 41.28 282.13 43.18Q279.78 45.08 278.29 48.31Q276.81 51.54 276.81 55.72H279.55Q279.55 53.21 280.04 51.24Q280.54 49.26 281.83 48.12Q283.12 46.98 285.4 46.98Q286.92 46.98 287.91 47.4Q288.9 47.82 290.11 48.73ZM313.44 77.76Q319.07 77.76 323.21 75.52Q327.35 73.28 330.09 68.87L325.15 65.75Q323.25 68.94 320.51 70.5Q317.78 72.06 314.2 72.06Q310.63 72.06 308.12 70.54Q305.62 69.02 304.32 66.13Q303.03 63.24 303.03 59.14Q303.11 55.11 304.44 52.34Q305.77 49.56 308.24 48.08Q310.71 46.6 314.2 46.6Q317.17 46.6 319.37 47.89Q321.58 49.18 322.83 51.46Q324.08 53.74 324.08 56.86Q324.08 57.39 323.86 58.19Q323.63 58.99 323.4 59.37L325.83 55.87H300.75V61.04H330.62Q330.62 60.89 330.66 60.32Q330.7 59.75 330.7 59.22Q330.7 53.67 328.72 49.64Q326.74 45.61 323.06 43.45Q319.37 41.28 314.2 41.28Q309.04 41.28 305.12 43.56Q301.21 45.84 299.04 49.94Q296.88 54.05 296.88 59.52Q296.88 64.92 298.97 69.02Q301.06 73.12 304.82 75.44Q308.58 77.76 313.44 77.76ZM342.93 60.89 337.76 64.38Q339.51 67.88 342.29 70.96Q345.06 74.04 348.75 75.9Q352.43 77.76 356.76 77.76Q359.96 77.76 362.88 76.7Q365.81 75.63 368.13 73.66Q370.44 71.68 371.77 68.87Q373.1 66.06 373.1 62.56Q373.1 58.91 371.81 56.29Q370.52 53.67 368.51 51.81Q366.49 49.94 364.14 48.73Q361.78 47.51 359.65 46.75Q355.02 45.16 352.32 43.52Q349.62 41.89 348.48 40.03Q347.34 38.16 347.34 35.96Q347.34 33.38 349.32 31.29Q351.29 29.2 355.62 29.2Q358.74 29.2 360.91 30.41Q363.07 31.63 364.59 33.53Q366.11 35.43 367.1 37.4L372.65 34.21Q371.36 31.4 369.08 28.85Q366.8 26.31 363.57 24.67Q360.34 23.04 356 23.04Q351.52 23.04 348.02 24.83Q344.53 26.61 342.55 29.73Q340.58 32.84 340.58 36.8Q340.58 40.44 341.98 42.95Q343.39 45.46 345.59 47.17Q347.8 48.88 350.23 49.98Q352.66 51.08 354.64 51.77Q357.68 52.83 360.37 54.16Q363.07 55.49 364.74 57.62Q366.42 59.75 366.42 63.32Q366.42 66.97 363.83 69.32Q361.25 71.68 356.99 71.68Q353.8 71.68 351.29 70.31Q348.78 68.94 346.77 66.51Q344.76 64.08 342.93 60.89ZM380.7 59.52Q380.7 64.76 383.1 68.91Q385.49 73.05 389.6 75.4Q393.7 77.76 398.79 77.76Q403.96 77.76 408.03 75.4Q412.09 73.05 414.49 68.91Q416.88 64.76 416.88 59.52Q416.88 54.2 414.49 50.1Q412.09 45.99 408.03 43.64Q403.96 41.28 398.79 41.28Q393.7 41.28 389.6 43.64Q385.49 45.99 383.1 50.1Q380.7 54.2 380.7 59.52ZM386.86 59.52Q386.86 55.87 388.42 53.02Q389.98 50.17 392.67 48.58Q395.37 46.98 398.79 46.98Q402.21 46.98 404.91 48.58Q407.61 50.17 409.17 53.02Q410.72 55.87 410.72 59.52Q410.72 63.17 409.17 65.98Q407.61 68.79 404.91 70.43Q402.21 72.06 398.79 72.06Q395.37 72.06 392.67 70.43Q389.98 68.79 388.42 65.98Q386.86 63.17 386.86 59.52ZM429.5 59.52Q429.5 55.87 431.05 53.02Q432.61 50.17 435.31 48.58Q438.01 46.98 441.43 46.98Q444.24 46.98 446.71 47.85Q449.18 48.73 451 50.17Q452.83 51.62 453.59 53.36V45.76Q451.76 43.64 448.38 42.46Q445 41.28 441.43 41.28Q436.34 41.28 432.23 43.64Q428.13 45.99 425.73 50.1Q423.34 54.2 423.34 59.52Q423.34 64.76 425.73 68.91Q428.13 73.05 432.23 75.4Q436.34 77.76 441.43 77.76Q445 77.76 448.38 76.58Q451.76 75.4 453.59 73.28V65.68Q452.83 67.35 451 68.83Q449.18 70.31 446.71 71.19Q444.24 72.06 441.43 72.06Q438.01 72.06 435.31 70.43Q432.61 68.79 431.05 65.98Q429.5 63.17 429.5 59.52ZM464.23 17.72V77H470.31V17.72ZM483.23 42.04 468.03 56.48 484.75 77H492.35L475.63 56.48L490.83 42.04ZM511.96 77.76Q517.58 77.76 521.72 75.52Q525.86 73.28 528.6 68.87L523.66 65.75Q521.76 68.94 519.02 70.5Q516.29 72.06 512.72 72.06Q509.14 72.06 506.64 70.54Q504.13 69.02 502.84 66.13Q501.54 63.24 501.54 59.14Q501.62 55.11 502.95 52.34Q504.28 49.56 506.75 48.08Q509.22 46.6 512.72 46.6Q515.68 46.6 517.88 47.89Q520.09 49.18 521.34 51.46Q522.6 53.74 522.6 56.86Q522.6 57.39 522.37 58.19Q522.14 58.99 521.91 59.37L524.34 55.87H499.26V61.04H529.13Q529.13 60.89 529.17 60.32Q529.21 59.75 529.21 59.22Q529.21 53.67 527.23 49.64Q525.26 45.61 521.57 43.45Q517.88 41.28 512.72 41.28Q507.55 41.28 503.63 43.56Q499.72 45.84 497.55 49.94Q495.39 54.05 495.39 59.52Q495.39 64.92 497.48 69.02Q499.57 73.12 503.33 75.44Q507.09 77.76 511.96 77.76ZM533.77 42.04V47.74H551.25V42.04ZM539.47 29.88V77H545.55V29.88Z"/><path fill="#FFFFFF" d="M557.79 25.98H561.49V37.8H563.85V25.98H567.55V23.8H557.79ZM572.27 29.28 576.53 36.5 580.81 29.28 581.77 37.8H584.21L582.29 23.1L576.53 32.6L570.79 23.1L568.87 37.8H571.31Z" transform="translate(555.5 23.1) scale(1.7) translate(-557.79 -23.1)"/></svg></span><span class="on-light"><svg xmlns="http://www.w3.org/2000/svg" width="1207.0" height="208" viewBox="-2 -2 603.5 104" role="img" aria-label="SutureSocket logo" style="display:block"><g transform="translate(50 50) scale(1)"><g transform="rotate(-30)"><path fill="#0C1E35" fill-rule="evenodd" d="M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z"/><path d="M-15 0H15" fill="none" stroke="#0284C7" stroke-width="11" stroke-linecap="round"/></g></g><path fill="#0C1E35" d="M130.06 60.89 124.89 64.38Q126.64 67.88 129.41 70.96Q132.18 74.04 135.87 75.9Q139.56 77.76 143.89 77.76Q147.08 77.76 150.01 76.7Q152.93 75.63 155.25 73.66Q157.57 71.68 158.9 68.87Q160.23 66.06 160.23 62.56Q160.23 58.91 158.94 56.29Q157.64 53.67 155.63 51.81Q153.62 49.94 151.26 48.73Q148.9 47.51 146.78 46.75Q142.14 45.16 139.44 43.52Q136.74 41.89 135.6 40.03Q134.46 38.16 134.46 35.96Q134.46 33.38 136.44 31.29Q138.42 29.2 142.75 29.2Q145.86 29.2 148.03 30.41Q150.2 31.63 151.72 33.53Q153.24 35.43 154.22 37.4L159.77 34.21Q158.48 31.4 156.2 28.85Q153.92 26.31 150.69 24.67Q147.46 23.04 143.13 23.04Q138.64 23.04 135.15 24.83Q131.65 26.61 129.68 29.73Q127.7 32.84 127.7 36.8Q127.7 40.44 129.11 42.95Q130.51 45.46 132.72 47.17Q134.92 48.88 137.35 49.98Q139.78 51.08 141.76 51.77Q144.8 52.83 147.5 54.16Q150.2 55.49 151.87 57.62Q153.54 59.75 153.54 63.32Q153.54 66.97 150.96 69.32Q148.37 71.68 144.12 71.68Q140.92 71.68 138.42 70.31Q135.91 68.94 133.89 66.51Q131.88 64.08 130.06 60.89ZM176.95 63.32V42.04H170.87V64.08Q170.87 70.31 174.14 74.04Q177.4 77.76 182.88 77.76Q186.37 77.76 188.96 76.2Q191.54 74.64 193.29 71.53V77H199.37V42.04H193.29V63.32Q193.29 65.9 192.19 67.88Q191.08 69.86 189.07 70.96Q187.06 72.06 184.4 72.06Q180.75 72.06 178.85 69.78Q176.95 67.5 176.95 63.32ZM206.97 42.04V47.74H224.45V42.04ZM212.67 29.88V77H218.75V29.88ZM238.13 63.32V42.04H232.05V64.08Q232.05 70.31 235.32 74.04Q238.58 77.76 244.06 77.76Q247.55 77.76 250.14 76.2Q252.72 74.64 254.47 71.53V77H260.55V42.04H254.47V63.32Q254.47 65.9 253.37 67.88Q252.26 69.86 250.25 70.96Q248.24 72.06 245.58 72.06Q241.93 72.06 240.03 69.78Q238.13 67.5 238.13 63.32ZM279.55 42.04H273.47V77H279.55ZM290.11 48.73 293.46 43.71Q292.09 42.27 290.45 41.77Q288.82 41.28 286.92 41.28Q284.49 41.28 282.13 43.18Q279.78 45.08 278.29 48.31Q276.81 51.54 276.81 55.72H279.55Q279.55 53.21 280.04 51.24Q280.54 49.26 281.83 48.12Q283.12 46.98 285.4 46.98Q286.92 46.98 287.91 47.4Q288.9 47.82 290.11 48.73ZM313.44 77.76Q319.07 77.76 323.21 75.52Q327.35 73.28 330.09 68.87L325.15 65.75Q323.25 68.94 320.51 70.5Q317.78 72.06 314.2 72.06Q310.63 72.06 308.12 70.54Q305.62 69.02 304.32 66.13Q303.03 63.24 303.03 59.14Q303.11 55.11 304.44 52.34Q305.77 49.56 308.24 48.08Q310.71 46.6 314.2 46.6Q317.17 46.6 319.37 47.89Q321.58 49.18 322.83 51.46Q324.08 53.74 324.08 56.86Q324.08 57.39 323.86 58.19Q323.63 58.99 323.4 59.37L325.83 55.87H300.75V61.04H330.62Q330.62 60.89 330.66 60.32Q330.7 59.75 330.7 59.22Q330.7 53.67 328.72 49.64Q326.74 45.61 323.06 43.45Q319.37 41.28 314.2 41.28Q309.04 41.28 305.12 43.56Q301.21 45.84 299.04 49.94Q296.88 54.05 296.88 59.52Q296.88 64.92 298.97 69.02Q301.06 73.12 304.82 75.44Q308.58 77.76 313.44 77.76ZM342.93 60.89 337.76 64.38Q339.51 67.88 342.29 70.96Q345.06 74.04 348.75 75.9Q352.43 77.76 356.76 77.76Q359.96 77.76 362.88 76.7Q365.81 75.63 368.13 73.66Q370.44 71.68 371.77 68.87Q373.1 66.06 373.1 62.56Q373.1 58.91 371.81 56.29Q370.52 53.67 368.51 51.81Q366.49 49.94 364.14 48.73Q361.78 47.51 359.65 46.75Q355.02 45.16 352.32 43.52Q349.62 41.89 348.48 40.03Q347.34 38.16 347.34 35.96Q347.34 33.38 349.32 31.29Q351.29 29.2 355.62 29.2Q358.74 29.2 360.91 30.41Q363.07 31.63 364.59 33.53Q366.11 35.43 367.1 37.4L372.65 34.21Q371.36 31.4 369.08 28.85Q366.8 26.31 363.57 24.67Q360.34 23.04 356 23.04Q351.52 23.04 348.02 24.83Q344.53 26.61 342.55 29.73Q340.58 32.84 340.58 36.8Q340.58 40.44 341.98 42.95Q343.39 45.46 345.59 47.17Q347.8 48.88 350.23 49.98Q352.66 51.08 354.64 51.77Q357.68 52.83 360.37 54.16Q363.07 55.49 364.74 57.62Q366.42 59.75 366.42 63.32Q366.42 66.97 363.83 69.32Q361.25 71.68 356.99 71.68Q353.8 71.68 351.29 70.31Q348.78 68.94 346.77 66.51Q344.76 64.08 342.93 60.89ZM380.7 59.52Q380.7 64.76 383.1 68.91Q385.49 73.05 389.6 75.4Q393.7 77.76 398.79 77.76Q403.96 77.76 408.03 75.4Q412.09 73.05 414.49 68.91Q416.88 64.76 416.88 59.52Q416.88 54.2 414.49 50.1Q412.09 45.99 408.03 43.64Q403.96 41.28 398.79 41.28Q393.7 41.28 389.6 43.64Q385.49 45.99 383.1 50.1Q380.7 54.2 380.7 59.52ZM386.86 59.52Q386.86 55.87 388.42 53.02Q389.98 50.17 392.67 48.58Q395.37 46.98 398.79 46.98Q402.21 46.98 404.91 48.58Q407.61 50.17 409.17 53.02Q410.72 55.87 410.72 59.52Q410.72 63.17 409.17 65.98Q407.61 68.79 404.91 70.43Q402.21 72.06 398.79 72.06Q395.37 72.06 392.67 70.43Q389.98 68.79 388.42 65.98Q386.86 63.17 386.86 59.52ZM429.5 59.52Q429.5 55.87 431.05 53.02Q432.61 50.17 435.31 48.58Q438.01 46.98 441.43 46.98Q444.24 46.98 446.71 47.85Q449.18 48.73 451 50.17Q452.83 51.62 453.59 53.36V45.76Q451.76 43.64 448.38 42.46Q445 41.28 441.43 41.28Q436.34 41.28 432.23 43.64Q428.13 45.99 425.73 50.1Q423.34 54.2 423.34 59.52Q423.34 64.76 425.73 68.91Q428.13 73.05 432.23 75.4Q436.34 77.76 441.43 77.76Q445 77.76 448.38 76.58Q451.76 75.4 453.59 73.28V65.68Q452.83 67.35 451 68.83Q449.18 70.31 446.71 71.19Q444.24 72.06 441.43 72.06Q438.01 72.06 435.31 70.43Q432.61 68.79 431.05 65.98Q429.5 63.17 429.5 59.52ZM464.23 17.72V77H470.31V17.72ZM483.23 42.04 468.03 56.48 484.75 77H492.35L475.63 56.48L490.83 42.04ZM511.96 77.76Q517.58 77.76 521.72 75.52Q525.86 73.28 528.6 68.87L523.66 65.75Q521.76 68.94 519.02 70.5Q516.29 72.06 512.72 72.06Q509.14 72.06 506.64 70.54Q504.13 69.02 502.84 66.13Q501.54 63.24 501.54 59.14Q501.62 55.11 502.95 52.34Q504.28 49.56 506.75 48.08Q509.22 46.6 512.72 46.6Q515.68 46.6 517.88 47.89Q520.09 49.18 521.34 51.46Q522.6 53.74 522.6 56.86Q522.6 57.39 522.37 58.19Q522.14 58.99 521.91 59.37L524.34 55.87H499.26V61.04H529.13Q529.13 60.89 529.17 60.32Q529.21 59.75 529.21 59.22Q529.21 53.67 527.23 49.64Q525.26 45.61 521.57 43.45Q517.88 41.28 512.72 41.28Q507.55 41.28 503.63 43.56Q499.72 45.84 497.55 49.94Q495.39 54.05 495.39 59.52Q495.39 64.92 497.48 69.02Q499.57 73.12 503.33 75.44Q507.09 77.76 511.96 77.76ZM533.77 42.04V47.74H551.25V42.04ZM539.47 29.88V77H545.55V29.88Z"/><path fill="#0C1E35" d="M557.79 25.98H561.49V37.8H563.85V25.98H567.55V23.8H557.79ZM572.27 29.28 576.53 36.5 580.81 29.28 581.77 37.8H584.21L582.29 23.1L576.53 32.6L570.79 23.1L568.87 37.8H571.31Z" transform="translate(555.5 23.1) scale(1.7) translate(-557.79 -23.1)"/></svg></span></a>
+ <nav aria-label="Sections"><a href="#purpose">Purpose</a><a href="#sizes">Sizes</a><a href="#compatibility">Compatibility</a><a href="#torx">Torx</a><a href="#torque">Torque</a><a href="#needles">Needles</a><a href="#range">Range</a><a href="#documents">Documents</a></nav>
+</header>
 
-    <main>
-      <div class="status-line">Coming soon</div>
-      <h1>Orthopaedic soft-tissue fixation, in development</h1>
-      <p class="lead">
-        SutureSocket™ is a new orthopaedic medical device currently in development. Further information will be published here once patent filing is complete.
-      </p>
+<main>
+ <section class="step side" id="top"><div class="panel">
+  <h1>Attach soft tissue straight to the plate</h1>
+  <p>The SutureSocket™ button screws into an empty locking hole and leaves suture ready to use. It arrives loaded on its own single-use driver.</p>
+  <div class="hint">Scroll to take it apart</div>
+ </div></section>
 
-      <div class="actions">
-        <button type="button" class="btn" id="toggleEnquiryBtn" aria-expanded="false" aria-controls="enquiryPanel">
-          Enquire
-        </button>
-      </div>
+ <section class="step side" id="purpose"><div class="panel">
+  <h2>Turn an empty hole into an anchor point</h2>
+  <p>Most plates finish with locking holes to spare. When tendon, ligament or capsule needs reattaching, SutureSocket is designed to use one of them.</p>
+  <p>Turn the button in, unwind the suture, then lift the driver away. The suture slides out through the hollow shaft.</p>
+ </div></section>
 
-      <div class="enquiry-panel" id="enquiryPanel">
-        <form class="enquiry-form" id="enquiryForm" novalidate>
-          <!-- Honeypot spam trap -->
-          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+ <section class="step side on-white" id="socket"><div class="panel">
+  <h2>Only the socket and suture stay behind</h2>
+  <p>Suture and tape pass under a bridge inside the star-shaped socket, so every end comes up through the centre. The base is flat, and the button is designed to sit level with the plate.</p>
+ </div></section>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="enqName">Name</label>
-              <input type="text" id="enqName" name="name" required autocomplete="name" placeholder="Your name" />
-            </div>
-            <div class="field">
-              <label for="enqEmail">Email</label>
-              <input type="email" id="enqEmail" name="email" required autocomplete="email" placeholder="you@example.com" />
-            </div>
-          </div>
+ <section class="step top on-white" id="sizes"><div class="panel">
+  <h2>Five socket sizes, from 2.0 to 5.0 mm</h2>
+  <p>Each one is named for the locking hole it fits. The load grows with the socket, from a single suture at 2.0 mm to double tape at 5.0 mm.</p>
+ </div></section>
 
-          <div class="field">
-            <label for="enqMessage">Message</label>
-            <textarea id="enqMessage" name="message" rows="3" required placeholder="How can we help?"></textarea>
-          </div>
+ <section class="step top on-white" id="compatibility"><div class="panel">
+  <h2>Designed to be compatible with all major implant manufacturers</h2>
+  <p>The thread on each button is matched to the plate’s locking hole, so SutureSocket is designed to work with the plates your theatre already uses.</p>
+ </div></section>
 
-          <div class="form-footer">
-            <button type="submit" class="btn" id="submitEnquiryBtn">Send enquiry</button>
-            <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
-          </div>
-        </form>
-      </div>
-    </main>
+ <section class="step top" id="torx"><div class="panel">
+  <h2>Universal Torx head sizes</h2>
+  <p>The sockets follow the standard Torx sizes, from T6 to T25. Every button comes on a matching driver, with a hollow tip that fits around the bridge.</p>
+ </div></section>
 
-    <footer>
-      <p>SutureSocket is in development and is not approved or cleared for clinical use.</p>
-      <p class="copyright">© 2026 SutureSocket.</p>
-    </footer>
-  </div>
+ <section class="step side" id="torque"><div class="panel">
+  <h2>Built-in torque limiter available</h2>
+  <p>Choose a driver with a limiter inside the handle. When the button reaches its set torque the handle slips, to help prevent over-tightening.</p>
+  <p>The limit is set for each socket size, so there is no separate torque handle to find.</p>
+ </div></section>
 
-  <script>
-    (function () {
-      "use strict";
+ <section class="step top on-white" id="needles"><div class="panel">
+  <h2>With needles, or without</h2>
+  <p>Pick free ends to thread or pass your own way, or curved needles already attached and ready to stitch. Suture and tape are both shown here.</p>
+ </div></section>
+</main>
 
-      // Opaque Web3Forms relay key — keeps the destination inbox completely hidden server-side.
-      const WEB3FORMS_ACCESS_KEY = "0a38b79c-a27f-415c-90aa-81db85b6211b";
+<section id="range">
+ <div class="big" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-50 -50 100 100" role="img" aria-label="SutureSocket symbol" style="display:block"><g transform="rotate(-30)"><circle r="48.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><path fill="none" stroke="#38BDF8" stroke-width="1.5" d="M21.5 -37.24A43 43 0 1 1 -37.24 -21.5"/><path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" d="M28.91 -5.4A5.61 5.61 0 0 1 28.91 5.4A14.01 14.01 0 0 0 19.13 22.34A5.61 5.61 0 0 1 9.78 27.74A14.01 14.01 0 0 0 -9.78 27.74A5.61 5.61 0 0 1 -19.13 22.34A14.01 14.01 0 0 0 -28.91 5.4A5.61 5.61 0 0 1 -28.91 -5.4A14.01 14.01 0 0 0 -19.13 -22.34A5.61 5.61 0 0 1 -9.78 -27.74A14.01 14.01 0 0 0 9.78 -27.74A5.61 5.61 0 0 1 19.13 -22.34A14.01 14.01 0 0 0 28.91 -5.4Z"/><path fill="#38BDF8" d="M-3.75 -12.45A13 13 0 0 0 -3.75 12.45V3H3.75V12.45A13 13 0 0 0 3.75 -12.45V-3H-3.75Z"/></g></svg></div>
+ <div class="tbl">
+  <h2>The SutureSocket range</h2>
+  <table><thead><tr><th scope="col">Socket size</th><th scope="col">Torx head</th><th scope="col">Loaded with</th></tr></thead>
+  <tbody><tr><th scope="row">2.0 mm</th><td>T6</td><td>Single suture</td></tr><tr><th scope="row">2.4 mm</th><td>T8</td><td>Single suture</td></tr><tr><th scope="row">2.7 mm</th><td>T8</td><td>Double suture</td></tr><tr><th scope="row">3.5 mm</th><td>T15</td><td>Tape and suture</td></tr><tr><th scope="row">5.0 mm</th><td>T25</td><td>Double tape</td></tr></tbody></table>
+  <p>Planned for every size: a button in titanium or 316L stainless steel to match the plate, with or without needles, on a driver with or without a torque limiter.</p>
+  <div class="docs" id="documents"><a href="brochure.html"><img src="data:image/jpeg;base64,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WMqqgtwMKh4/2M9q1P8AhO/HwubaMWTLNbuVjT+zM4bAJ6g84U/QFsYHTlLrxt4gvZkmn1W4eWOUzI5xuRypXcDjg7SRxVj/AIWF4o/d7tauXEcQhXzNr/IAAByDnGBz1yM9aOXyHc2rr4geMLe1uVurVEDMjNO9kV2fMdvP3eSCB647kAiqfiz4qKxD7bCGjcyBxAoYknPJ7/j6D0GMm88a61qOlXOm3l39ot7h0kYyIC6lSCAp7AkLn12iufpqK6oV2dNpXjvVtD3DThaW6l5HC+TvxvGCuWJ47jvnv2q4vxR8SRxGKO4t4kLM52W4BJYAHn046dB24AA42inyoV2dbrXxI1/xBZvaX0tsbaSXznSOAJuO4NgkckZA4z7dAAHxfE3X4JjNG9oku8yKywcoS27CnPA6jH90kdOnH0UcqC7J727kv7y4uptvnTyNI+1cDJOTgdqgoopiCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==" alt="" width="92" height="130"><span>Product brochure</span></a><a href="technique.html"><img src="data:image/jpeg;base64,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" alt="" width="92" height="130"><span>Surgical technique guide</span></a></div>
+ </div>
+ <footer><p class="status">UK Patent Pending • ISO 13485 QMS in Development • Buttons in Ti-6Al-4V ELI titanium (ASTM F136) or 316L stainless steel</p><p>SutureSocket™ is an investigational, development-stage medical device. It is not cleared by the U.S. FDA, nor CE/UKCA marked, and is not available for commercial sale. Information on this site is provided strictly for industry partnering and investor discussion.</p><p>Renders are illustrative. Torx is a trade mark of its owner.</p></footer>
+</section>
 
-      const toggleBtn = document.getElementById("toggleEnquiryBtn");
-      const panel = document.getElementById("enquiryPanel");
-      const form = document.getElementById("enquiryForm");
-      const submitBtn = document.getElementById("submitEnquiryBtn");
-      const statusEl = document.getElementById("formStatus");
+<script type="module">
+const root = document.documentElement;
+root.classList.add('js');
+const $ = (s, el = document) => [...el.querySelectorAll(s)];
+const steps = $('.step'), panels = $('.panel'), header = document.querySelector('header');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      toggleBtn.addEventListener("click", function () {
-        const open = panel.classList.toggle("is-open");
-        toggleBtn.setAttribute("aria-expanded", String(open));
-        toggleBtn.textContent = open ? "Close" : "Enquire";
-        if (open) {
-          document.getElementById("enqName").focus();
+/* ---------- small maths helpers ---------- */
+const { PI, sin, cos, min, max, abs, sqrt, hypot } = Math, TAU = PI * 2;
+const clamp = (x, a = 0, b = 1) => min(b, max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k * k * (3 - 2 * k);
+const span = (x, a, b) => ease(clamp((x - a) / (b - a)));
+
+/* The scroll position is a number t. t = 3 means "section 3 has arrived".
+   Every moving thing is a track of [t, value] keys, eased between keys. */
+function track(keys, log) {
+  return t => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+      const [t0, a] = keys[i - 1], [t1, b] = keys[i], k = ease((t - t0) / (t1 - t0));
+      return log ? a * (b / a) ** k : lerp(a, b, k);
+    }
+    return keys.at(-1)[1];
+  };
+}
+const T = {
+  light:   track([[1.42,0],[1.62,1],[4.4,1],[4.6,0],[6.4,0],[6.6,1]]),
+  side:    track([[2.3,0],[2.8,1],[5.35,1],[5.8,0],[6.3,0],[6.8,1]]),       // 0 text beside, 1 text above
+  high:    track([[0,214],[.42,236],[.95,44],[1.12,44],[1.75,15.5],[2.2,15.5],[2.85,20],[3.2,20],[3.85,40],[4.15,40],[4.8,12],[5.2,12],[5.85,92],[6.15,92],[6.5,26],[7,38]], true),
+  wide:    track([[0,120],[.42,120],[.95,40],[1.12,40],[1.75,15],[2.2,15],[2.85,48],[3.2,48],[3.85,52],[4.15,52],[4.8,40],[5.2,40],[5.85,60],[6.15,60],[6.5,34],[7,108]], true),
+  aimZ:    track([[0,103],[.42,103],[.65,40],[.95,8],[1.12,8],[1.75,1.8],[2.2,1.8],[2.85,4],[3.2,4],[3.85,1],[4.15,1],[4.8,-.5],[5.2,-.5],[5.85,122],[6.15,122],[6.5,6],[7,9]]),
+  el:      track([[0,38],[.42,22],[.95,24],[1.12,24],[1.75,42],[2.2,42],[2.85,24],[3.2,24],[3.85,40],[4.15,40],[4.78,89.5],[5.22,89.5],[5.85,12],[6.15,12],[6.6,22],[7,20]]),
+  az:      track([[0,0],[.95,-24],[1.12,-24],[1.9,8],[2.2,14],[2.8,0],[5.3,0],[5.85,-18],[6.15,-18],[6.7,0]]),
+  roll:    track([[0,-22],[.42,-22],[.95,-5],[1.6,0],[5.4,0],[5.85,-9],[6.15,-9],[6.6,0]]),
+  spin:    track([[0,0],[.88,-3.5 * TAU]]),
+  cap:     track([[.12,0],[.42,1]]),
+  unwind:  track([[.3,0],[.62,1]]),
+  lift:    track([[.86,0],[1.02,15],[1.16,17],[1.7,120],[5.25,170],[5.8,0],[6.18,0],[6.52,130]]),
+  plate:   track([[.45,0],[.75,1],[1.45,1],[1.75,0]]),
+  relax:   track([[1.25,0],[1.95,1]]),
+  tail:    track([[1.1,46],[1.9,15],[2.2,15],[2.8,11],[4.1,11],[4.65,.2],[5.5,.2],[5.72,60],[6.28,60],[6.5,24],[6.9,19]]),
+  spread:  track([[2.25,0],[2.85,1],[4.2,1],[4.75,.80],[5.2,.80],[5.55,2.6]]),
+  plates:  track([[3.2,0],[3.6,1],[4.2,1],[4.55,0]]),
+  drive:   track([[3.2,0],[3.4,1],[3.95,0]]),
+  above:   track([[4.6,0],[4.9,1],[5.12,1],[5.35,0]]),
+  ghost:   track([[5.75,0],[5.95,1],[6.12,1],[6.3,0]]),
+  kinds:   track([[6.46,0],[6.95,1]]),
+};
+const between = (t, a, b, c, d) => span(t, a, b) * (1 - span(t, c, d));
+
+/* ---------- page: text, colours, header ---------- */
+let tops = [], cover = 0, ends = [];
+function measure() {
+  tops = steps.map(s => s.offsetTop);
+  cover = document.getElementById('range').offsetTop;
+  // on phones text sits above the render, which fades out beneath it
+  const stacked = innerWidth <= 820 || innerWidth <= innerHeight;
+  ends = panels.map(p => stacked ? max(...[...p.children].map(c => c.offsetTop + c.offsetHeight)) : 0);
+}
+function scrollT() {
+  const y = scrollY;
+  for (let i = tops.length - 1; i >= 0; i--) if (y >= tops[i]) {
+    const next = tops[i + 1];
+    return next === undefined ? i : i + (y - tops[i]) / (next - tops[i]);
+  }
+  return 0;
+}
+const links = $('nav a');
+function paintPage(t) {
+  let fadeTo = 44;
+  panels.forEach((p, i) => {
+    const d = t - i, o = i === 0 ? 1 - span(d, .22, .38) : i === panels.length - 1 ? span(d, -.36, -.2) : between(d, -.36, -.2, .22, .38);
+    p.style.opacity = o;
+    fadeTo = max(fadeTo, lerp(44, ends[i], ease(o)));
+    p.style.visibility = o > .01 ? 'visible' : 'hidden';
+  });
+  document.getElementById('scene').style.setProperty('--fade', fadeTo + 'px');
+  const past = scrollY > cover - 40, light = T.light(t);
+  document.getElementById('ground').style.setProperty('--light', light);
+  header.classList.toggle('light', light > .5 && !past);
+  header.classList.toggle('away', scrollY > cover + 24);
+  const here = past ? 'range' : steps[Math.round(t)].id;
+  links.forEach(a => a.hash === '#' + here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+measure();
+paintPage(scrollT());
+
+/* ---------- 3D ---------- */
+let THREE, renderer;
+try {
+  THREE = await import('three');
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), alpha: true, antialias: true });
+} catch (e) {
+  root.classList.add('nogl');
+  addEventListener('scroll', () => paintPage(scrollT()), { passive: true });
+  addEventListener('resize', () => { measure(); paintPage(scrollT()); });
+}
+if (renderer) start();
+
+function start() {
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(20, 1, 1, 4000);
+  // Parts are modelled in mm with Z up the driver, and Z = 0 at the button's top face.
+  const world = new THREE.Group();
+  world.rotation.x = -PI / 2;
+  scene.add(world);
+
+  /* Studio: a grey room with a few bright panels, for the metal to reflect. */
+  {
+    const room = new THREE.Scene(), box = new THREE.BoxGeometry();
+    const add = (c, k, p, s) => {
+      const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(...p); m.scale.set(...s); m.lookAt(0, 0, 0); room.add(m);
+    };
+    room.background = new THREE.Color(.42, .45, .49);
+    add('#ffffff', 7, [0, 10, 2], [9, 5, .1]);
+    add('#ffffff', 5, [-9, 3, 5], [2.4, 9, .1]);
+    add('#eaf6ff', 3.4, [9, 2, 3], [3, 7, .1]);
+    add('#bae6fd', 2.2, [5, -1, -9], [8, 4, .1]);
+    add('#ffffff', 1.1, [0, -1, 10], [9, 3, .1]);
+    add('#5b6c7a', .5, [0, -10, 0], [16, 16, .1]);
+    const gen = new THREE.PMREMGenerator(renderer);
+    scene.environment = gen.fromScene(room, .025).texture;
+    gen.dispose();
+  }
+  const sun = new THREE.DirectionalLight('#ffffff', 1.5);
+  sun.position.set(-3, 7, 5);
+  scene.add(sun);
+
+  /* ---------- geometry kit ---------- */
+  // A smooth skin over f(u, v). u goes all the way round; shade darkens deep places.
+  function skin(nu, nv, f, shade) {
+    const pos = [], col = [], idx = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) {
+      const p = f(i / nu, j / nv); pos.push(...p);
+      const s = shade ? shade(i / nu, j / nv) : 1; col.push(s, s, s);
+    }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+      const a = j * nu + i, b = j * nu + (i + 1) % nu, c = a + nu, d = b + nu;
+      idx.push(a, b, d, a, d, c);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+  // Turned surface through [radius, z] points, with hard edges between parts if asked.
+  function turned(pts, nu = 96, shade) {
+    return skin(nu, pts.length - 1, (u, v) => {
+      const [r, z] = pts[Math.round(v * (pts.length - 1))], a = u * TAU;
+      return [r * cos(a), r * sin(a), z];
+    }, shade);
+  }
+  const facets = (pts, nu, shade) => pts.slice(1).map((p, i) => turned([pts[i], p], nu, shade));
+  function join(parts) {
+    const pos = [], nor = [], col = [], idx = [];
+    for (const g of parts) {
+      const base = pos.length / 3, n = g.attributes.position.count;
+      const P = g.attributes.position.array, N = g.attributes.normal.array, C = g.attributes.color?.array;
+      for (let i = 0; i < n * 3; i++) { pos.push(P[i]); nor.push(N[i]); col.push(C ? C[i] : g.userData.shade ?? 1); }
+      if (g.index) for (const k of g.index.array) idx.push(base + k); else for (let i = 0; i < n; i++) idx.push(base + i);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    return g;
+  }
+  const metal = (o = {}) => new THREE.MeshStandardMaterial({ color: '#c3c9d0', metalness: 1, roughness: .27, side: THREE.DoubleSide, vertexColors: true, ...o });
+  const plastic = (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#f3f6f8', roughness: .42, clearcoat: .35, clearcoatRoughness: .3, side: THREE.DoubleSide, vertexColors: true, ...o });
+
+  /* ---------- the five sockets (sizes in mm, illustrative) ---------- */
+  const SIZES = [
+    { name: '2.0 mm', torx: 'T6',  A: 1.75, B: 1.27, bore: .75, od: 2.7, len: 1.45, deep: .75, barW: .20, barH: .30, gap: .30, under: .35 },
+    { name: '2.4 mm', torx: 'T8',  A: 2.40, B: 1.75, bore: 1.1, od: 3.2, len: 1.75, deep: 1.0, barW: .30, barH: .40, gap: .45, under: .50 },
+    { name: '2.7 mm', torx: 'T8',  A: 2.40, B: 1.75, bore: 1.1, od: 3.5, len: 1.75, deep: 1.0, barW: .30, barH: .40, gap: .45, under: .50 },
+    { name: '3.5 mm', torx: 'T15', A: 3.35, B: 2.40, bore: 1.65, od: 4.9, len: 2.7, deep: 1.5, barW: .50, barH: .60, gap: .60, under: .70 },
+    { name: '5.0 mm', torx: 'T25', A: 4.50, B: 3.25, bore: 2.3, od: 7.2, len: 3.8, deep: 2.0, barW: .60, barH: .80, gap: 1.15, under: .95 },
+  ];
+  const MAIN = 3, S = SIZES[MAIN];
+  const star = (s, a, c = 0) => (s.A + s.B) / 4 - c + (s.A - s.B) / 4 * cos(6 * a);
+
+  // Generic two-start right-hand thread on a tapered body.
+  function threadR(s, a, z) {
+    const pitch = s.od * .098, depth = pitch * .5, d = clamp(-z / s.len);
+    const ph = ((a / TAU * 2 - z / pitch) % 1 + 1) % 1, w = clamp((abs(ph - .5) * 2 - .16) / .62);
+    const full = s.od / 2 * lerp(1, .84, d), ends = min(clamp((-z / s.len - .05) / .07), clamp((1 - d) / .05));
+    return { r: full - depth * w * ends - (1 - clamp((1 - d) / .045)) * s.od * .02, w: w * ends };
+  }
+  function socketGeometry(s) {
+    const R = s.od / 2, ch = R * .035, parts = [];
+    parts.push(skin(256, 120, (u, v) => { const a = u * TAU, z = -ch - v * (s.len - ch), { r } = threadR(s, a, z); return [r * cos(a), r * sin(a), z]; },
+      (u, v) => 1 - .5 * threadR(s, u * TAU, -ch - v * (s.len - ch)).w));
+    parts.push(turned([[R, -ch], [R - ch * .3, -ch * .3], [R - ch, 0]], 128));
+    const mouth = s.A * .022;
+    const starSkin = (nv, rad, z, sh) => skin(192, nv, (u, v) => { const a = u * TAU, r = rad(a, v); return [r * cos(a), r * sin(a), z(v)]; }, sh);
+    parts.push(starSkin(1, (a, v) => lerp(R - ch, star(s, a) + mouth, v), () => 0));
+    parts.push(starSkin(2, (a, v) => star(s, a) + mouth * (1 - v), v => -mouth * v));
+    parts.push(starSkin(10, a => star(s, a), v => lerp(-mouth, -s.deep, v), (u, v) => lerp(.95, .28, v ** .7)));
+    parts.push(starSkin(6, (a, v) => star(s, a) * (1 - v), () => -s.deep, (u, v) => lerp(.26, .42, v)));
+    parts.push(turned([[R * .8, -s.len], [0, -s.len]], 96, () => .6));
+    // bridge: two legs that are segments of a round post, and a rounded bar across them
+    const r = s.bore / 2 - .05, x0 = s.gap / 2, h = s.under + s.barH, lim = Math.acos(x0 / r), bev = s.barH * .12;
+    for (const side of [0, PI]) {
+      const sh = new THREE.Shape();
+      for (let i = 0; i <= 24; i++) { const a = side + lerp(-lim, lim, i / 24); sh[i ? 'lineTo' : 'moveTo'](cos(a) * (r - bev), sin(a) * (r - bev)); }
+      const g = new THREE.ExtrudeGeometry(sh, { depth: h - bev, bevelSize: bev, bevelThickness: bev, bevelSegments: 3, curveSegments: 1 });
+      g.translate(0, 0, -s.deep); g.userData.shade = .86; parts.push(g);
+    }
+    const n = 3.2, sup = c => Math.sign(c) * abs(c) ** (2 / n);
+    parts.push(skin(40, 1, (u, v) => [lerp(-x0 - .06, x0 + .06, v), s.barW / 2 * sup(cos(u * TAU)), -s.deep + s.under + s.barH / 2 + s.barH / 2 * sup(sin(u * TAU))], () => .92));
+    return join(parts);
+  }
+
+  /* ---------- suture ---------- */
+  const braid = (() => {
+    const make = paint => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 128;
+      paint(c.getContext('2d'));
+      const x = new THREE.CanvasTexture(c); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; return x;
+    };
+    const weave = (g, a, b) => {
+      g.fillStyle = a; g.fillRect(0, 0, 64, 128); g.strokeStyle = b; g.lineWidth = 3;
+      for (let i = -8; i < 24; i++) for (const d of [1, -1]) { g.beginPath(); g.moveTo(0, i * 16); g.lineTo(64, i * 16 + d * 32); g.stroke(); }
+    };
+    const stripe = (g, c, x, w) => { g.fillStyle = c; for (let y = 0; y < 128; y += 32) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + 8); g.lineTo(x + w, y + 30); g.lineTo(x, y + 22); g.fill(); } };
+    const bump = make(g => weave(g, '#ddd', '#444'));
+    return {
+      bump,
+      blue: make(g => { weave(g, '#0b90d6', '#0272ad'); }),
+      white: make(g => { weave(g, '#f6f9fb', '#cfdae1'); stripe(g, '#0284C7', 8, 14); stripe(g, '#0284C7', 40, 14); }),
+      tape: make(g => { weave(g, '#f6f9fb', '#cbd8e0'); g.fillStyle = 'rgba(2,132,199,.94)'; for (const x of [11, 43]) g.fillRect(x, 0, 10, 128); }),
+      tapeBlue: make(g => { weave(g, '#0b90d6', '#0272ad'); g.fillStyle = 'rgba(246,249,251,.9)'; for (const x of [13, 45]) g.fillRect(x, 0, 6, 128); }),
+    };
+  })();
+  const thread = map => new THREE.MeshStandardMaterial({ map, bumpMap: braid.bump, bumpScale: 1.2, roughness: .72, side: THREE.DoubleSide });
+
+  // A strand whose centre line, direction and cross-section are recalculated as it moves.
+  class Strand {
+    constructor(n, ring, material) {
+      this.n = n; this.ring = ring;
+      const count = n * (ring + 1), idx = [];
+      for (let j = 0; j < n - 1; j++) for (let i = 0; i < ring; i++) { const a = j * (ring + 1) + i, b = a + ring + 1; idx.push(a, a + 1, b + 1, a, b + 1, b); }
+      this.g = new THREE.BufferGeometry();
+      for (const [k, s] of [['position', 3], ['normal', 3], ['uv', 2]]) this.g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(count * s), s));
+      this.g.setIndex(idx);
+      this.mesh = new THREE.Mesh(this.g, material); this.mesh.frustumCulled = false;
+    }
+    // point j: position, pitch p, heading a, half width w, half thickness h, length so far s
+    set(j, x, y, z, p, a, w, h, s) {
+      const P = this.g.attributes.position.array, N = this.g.attributes.normal.array, U = this.g.attributes.uv.array;
+      const wx = -sin(a), wy = cos(a), nx = -sin(p) * cos(a), ny = -sin(p) * sin(a), nz = cos(p), m = this.ring + 1;
+      for (let i = 0; i < m; i++) {
+        const k = j * m + i, q = i / this.ring * TAU, c = cos(q), d = sin(q), o = k * 3;
+        P[o] = x + wx * c * w + nx * d * h; P[o + 1] = y + wy * c * w + ny * d * h; P[o + 2] = z + nz * d * h;
+        const l = hypot(c * h, d * w) || 1;
+        N[o] = (wx * c * h + nx * d * w) / l; N[o + 1] = (wy * c * h + ny * d * w) / l; N[o + 2] = nz * d * w / l;
+        U[k * 2] = i / this.ring; U[k * 2 + 1] = s;
+      }
+    }
+    done() { for (const k of ['position', 'normal', 'uv']) this.g.attributes[k].needsUpdate = true; }
+  }
+
+  const steel = metal({ vertexColors: false, color: '#d5dade', roughness: .16 });
+  const socketGeo = SIZES.map(socketGeometry);
+
+  // One button with its strands. Each strand passes under the bridge and has two ends.
+  // opt.load: 'suture' or 'tape' for each strand. opt.falls: how each end falls, two per strand.
+  function makeSocket(i, opt) {
+    const s = SIZES[i], g = new THREE.Group();
+    const mat = metal();
+    g.add(new THREE.Mesh(socketGeo[i], mat));
+    const pair = opt.load.length > 1;
+    const paint = { suture: [thread(braid.blue), thread(braid.white)], tape: [thread(braid.tapeBlue), thread(braid.tape)] };
+    const N = 110, IN = 16, ends = opt.falls.map((f, e) => {
+      // a lone strand has one blue and one white end; in a pair, each strand has its own colour
+      const k = e % 2, strand = e >> 1, tape = opt.load[strand] === 'tape', own = paint[opt.load[strand]];
+      const st = new Strand(N, 14, own[pair ? strand : k]); g.add(st.mesh);
+      const nd = opt.needles ? new Strand(48, 12, steel) : null;
+      if (nd) g.add(nd.mesh);
+      return { st, nd, f, k, strand, tape, own };
+    });
+    const scale = s.od / 4.9;
+    g.userData = { at: [0, 0, 0], update(len, relax, time, lone = false) {
+      ends.forEach(({ st, nd, f, k, strand, tape, own }) => {
+        // lone: show this pair as a single strand, for the needle comparison
+        const two = pair && !lone;
+        st.mesh.visible = two || !strand;
+        if (!st.mesh.visible) return;
+        st.mesh.material = own[two ? strand : k];
+        const rs = min(s.gap * (two ? .235 : .42), (s.bore / 2 - s.barW / 2 - .06) / 2), x0 = two ? (strand - .5) * s.gap * .5 : 0;
+        const out = k ? 1 : -1, a0 = out * PI / 2, y0 = s.barW / 2 + rs + .04;
+        const zu = -s.deep + rs + .03, L = max(.05, len * lerp(1, scale, relax) * (f.len ?? 1));
+        const sway = calm ? 0 : sin(time * .7 + k * 2 + i) * .05 * relax;
+        const w0 = tape ? s.gap * (two ? .24 : .46) : rs, w1 = tape ? .92 * sqrt(scale) : rs * (two ? 1.35 : 1), h = tape ? .15 * sqrt(scale) : rs;
+        let x = x0, y = 0, z = zu, p = 0, a = a0, S = 0, j = 0;
+        const uv = tape ? .55 : .16 / rs;
+        const put = (w, hh) => st.set(j++, x, y, z, p, a, w, hh, S * uv);
+        // under the bridge and up through the socket
+        for (let q = 0; q < 8; q++) { const e = q / 8 * PI / 2; y = out * sin(e) * y0; z = zu + (1 - cos(e)) * y0 * .7; p = e; S = e * y0; put(w0, min(h, rs)); }
+        p = PI / 2; y = out * y0;
+        const zb = zu + y0 * .7, rise = min(.25 * scale, L) - zb;
+        for (let q = 0; q < IN - 8; q++) { z = zb + rise * q / (IN - 9); S = y0 * 1.57 + rise * q / (IN - 9); put(w0, min(h, rs)); }
+        // free length: bends steadily away, so it keeps its length as it relaxes
+        const free = max(.01, L - .25 * scale), ds = free / (N - IN);
+        const curve = q => relax * (f.drop * q ** .85 + f.wave * sin(q * PI * 1.6)) ;
+        for (let q = 1; q <= N - IN; q++) {
+          const e = q / (N - IN);
+          p = PI / 2 - curve(e) - sway * e; a = a0 + relax * (f.turn * min(1, e * 6) + f.curl * e) + sway * e;
+          x += cos(p) * cos(a) * ds; y += cos(p) * sin(a) * ds; z += sin(p) * ds; S += ds;
+          const open = ease(clamp(e * free / (3 * scale)));
+          const fade = nd ? 1 - ease(clamp((e - .93) / .07)) * .62 : 1;
+          const w = lerp(w0, w1, open); put(w * (tape ? fade : 1), tape ? h : w);
         }
-      });
-
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        statusEl.classList.remove("is-error");
-
-        if (!form.checkValidity()) {
-          statusEl.classList.add("is-error");
-          statusEl.textContent = "Please complete all fields with a valid email address.";
-          return;
-        }
-
-        if (WEB3FORMS_ACCESS_KEY === "REPLACE_WITH_WEB3FORMS_ACCESS_KEY") {
-          statusEl.classList.add("is-error");
-          statusEl.textContent = "Enquiry relay key not configured yet.";
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
-        statusEl.textContent = "";
-
-        try {
-          const payload = {
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: "New SutureSocket website enquiry",
-            from_name: "SutureSocket Website",
-            name: document.getElementById("enqName").value.trim(),
-            email: document.getElementById("enqEmail").value.trim(),
-            message: document.getElementById("enqMessage").value.trim(),
-            botcheck: form.elements.botcheck.checked
-          };
-
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-
-          if (res.ok && data.success) {
-            form.reset();
-            statusEl.textContent = "Thank you. Your enquiry has been sent.";
-          } else {
-            statusEl.classList.add("is-error");
-            statusEl.textContent = "Could not send enquiry. Please try again shortly.";
+        if (nd) {
+          // three-eighths circle needle, following on from the strand
+          const R = 3.6, arc = 2.5, dl = R * arc / 47;
+          x -= cos(p) * cos(a) * .4; y -= cos(p) * sin(a) * .4; z -= sin(p) * .4;
+          for (let q = 0; q < 48; q++) {
+            const e = q / 47, r = .3 * (e < .02 ? .8 : 1) * (e > .6 ? sqrt(max(.0004, 1 - ((e - .6) / .4) ** 1.5)) : 1);
+            nd.set(q, x, y, z, p, a, r, r, 0);
+            p += f.hook * dl / R; x += cos(p) * cos(a) * dl; y += cos(p) * sin(a) * dl; z += sin(p) * dl;
           }
-        } catch (_err) {
-          statusEl.classList.add("is-error");
-          statusEl.textContent = "Network error. Please try again shortly.";
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send enquiry";
+          nd.done();
         }
+        st.done();
       });
-    })();
-  </script>
+    } };
+    world.add(g);
+    return g;
+  }
+  const fall = (turn, drop, o = {}) => ({ turn, drop, curl: .5, wave: .12, hook: -1, ...o });
+  // what each size carries, 2.0 mm first
+  const LOADS = [['suture'], ['suture'], ['suture', 'suture'], ['suture', 'tape'], ['tape', 'tape']];
+  const LOAD_NAMES = ['Single suture', 'Single suture', 'Double suture', 'Tape and suture', 'Double tape'];
+  const free = [fall(.75, 1.25, { curl: -.4, len: 1.1 }), fall(.8, 1.75, { curl: .5 }), fall(-.75, 1.5, { curl: -.3, len: .95 }), fall(-.95, 1.95, { curl: -.2, len: 1 })];
+  const sockets = SIZES.map((s, i) => makeSocket(i, { load: LOADS[i], falls: free.slice(0, LOADS[i].length * 2) }));
+  const main = sockets[MAIN];
+  const kinds = [
+    main,
+    makeSocket(MAIN, { load: ['tape'], falls: free.slice(0, 2) }),
+    makeSocket(MAIN, { load: ['suture'], needles: true, falls: [fall(1.2, 1.15, { len: 1.05, curl: -.1 }), fall(1.15, 1.6, { len: .85, curl: .1 })] }),
+    makeSocket(MAIN, { load: ['tape'], needles: true, falls: [fall(1.2, 1.15, { len: 1.05, curl: -.1 }), fall(1.15, 1.6, { len: .85, curl: .1 })] }),
+  ];
+
+  /* ---------- plates ---------- */
+  function plate(s, holes, gapY, wide, waist) {
+    const r = s.od / 2 + .05, W = wide / 2, L = (holes - 1) / 2 * gapY + W * 1.15, sh = new THREE.Shape(), n = 160;
+    for (let i = 0; i <= n; i++) {
+      const y0 = lerp(-L, L, i / n), end = max(0, abs(y0) - (L - W)) / W;
+      const w = W * sqrt(max(0, 1 - end ** 2)) * (1 - waist * (.5 - .5 * cos(y0 / gapY * TAU)));
+      sh[i ? 'lineTo' : 'moveTo'](w, y0);
+    }
+    for (let i = n; i >= 0; i--) {
+      const y0 = lerp(-L, L, i / n), end = max(0, abs(y0) - (L - W)) / W;
+      sh.lineTo(-W * sqrt(max(0, 1 - end ** 2)) * (1 - waist * (.5 - .5 * cos(y0 / gapY * TAU))), y0);
+    }
+    const parts = [], th = s.len * 1.04, bev = min(.35, s.len * .14), cs = s.od * .05;
+    for (let h = 0; h < holes; h++) {
+      const y = (h - (holes - 1) / 2) * gapY;
+      sh.holes.push(new THREE.Path().absarc(0, y, r + cs + bev, 0, TAU, true));
+      const wall = skin(160, 60, (u, v) => { const a = u * TAU, z = -cs - v * (th - cs), q = threadR(s, a, clamp(z, -s.len * .93, -s.len * .13)).r + .05; return [q * cos(a), y + q * sin(a), z]; }, (u, v) => lerp(.8, .3, v));
+      const rim = turned([[r + cs, 0], [r, -cs]], 96, () => .95);
+      rim.translate(0, y, 0); parts.push(wall, rim);
+    }
+    const body = new THREE.ExtrudeGeometry(sh, { depth: th - 2 * bev, bevelSize: bev, bevelThickness: bev, bevelSegments: 4, curveSegments: 48 });
+    body.translate(0, 0, -th + bev);
+    parts.push(body);
+    const m = new THREE.Mesh(join(parts), metal({ color: '#9fa9b3', roughness: .36 }));
+    world.add(m);
+    return m;
+  }
+  const bigPlate = plate(S, 3, 9.6, 11, .1);
+  const styles = [[3, 5.4, 5, .22], [3, 6.2, 5.8, 0], [3, 6.6, 6.4, .3], [3, 9, 9, .12], [3, 12.4, 12, .2]];
+  const plates = SIZES.map((s, i) => plate(s, ...styles[i]));
+
+  /* ---------- driver ---------- */
+  const driver = new THREE.Group(), grip = new THREE.Group();
+  world.add(driver); driver.add(grip);
+  const HZ = 90, R = 12.5, END = 215, G0 = END - 20, G1 = END - 6, BORE = R * .42, CORE = R * .7, FLUSH = R + 1.85;
+  {
+    const c = .03, r = 2.1;
+    const tip = skin(160, 16, (u, v) => { const a = u * TAU, q = star(S, a, c); return [q * cos(a), q * sin(a), lerp(-S.deep + .06, .06, v)]; });
+    const face = skin(160, 1, (u, v) => { const a = u * TAU, q = lerp(S.bore / 2, star(S, a, c), v); return [q * cos(a), q * sin(a), -S.deep + .06]; }, () => .7);
+    const g = join([tip, face,
+      turned([[S.bore / 2, 6], [S.bore / 2, -S.deep + .06]], 64, (u, v) => lerp(.1, .45, v)),
+      ...facets([[1.1, .06], [S.A / 2, .06], [r, 1.2], [r, 117], [1.3, 117]], 72)]);
+    driver.add(new THREE.Mesh(g, metal({ color: '#aeb6be', roughness: .2 })));
+  }
+  const gripMat = plastic({ color: '#e6e8ee', roughness: .36, clearcoat: .3, envMapIntensity: .56 });
+  {
+    // Waisted grip: a rounded nose, a narrow waist for the fingertips, then a full palm swell
+    // that finishes flush with the cap.
+    const shape = [[11.2, 0], [11.5, 5], [10.75, 16], [10.6, 23], [11.6, 34], [13.2, 46], [13.9, 56], [FLUSH, 68], [FLUSH, G0 - 1.2 - HZ - 11]];
+    const body = z => {
+      const h = z - HZ - 11;
+      if (h <= 0) return 2.4 + 8.8 * (1 - (clamp(-h / 11)) ** 2.3) ** .5;
+      const k = Math.max(0, shape.findIndex((p, q) => q + 1 < shape.length && h <= shape[q + 1][1]));
+      const at = q => shape[clamp(q, 0, shape.length - 1)], [r0, h0] = at(k), [r1, h1] = at(k + 1);
+      const slope = q => q <= 0 || q >= shape.length - 1 ? 0 : (at(q + 1)[0] - at(q - 1)[0]) / (at(q + 1)[1] - at(q - 1)[1]);
+      const d = h1 - h0, u = clamp((h - h0) / d), a = u * u * (3 - 2 * u), b = u * (1 - u) ** 2 * d, c = u * u * (u - 1) * d;
+      return r0 + (r1 - r0) * a + slope(k) * b + slope(k + 1) * c;
+    };
+    // eight round-ended channels, cut to a level floor with soft walls
+    const f0 = HZ + 12, f1 = G0 - 9, half = 2.7, cut = 1.9;
+    const flute = (a, z) => {
+      const side = (((a / TAU * 8) % 1 + 1.5) % 1 - .5) / 8 * TAU * body(z), past = max(0, f0 - z, z - f1);
+      return ease(clamp((1 - hypot(side, past) / half) * 1.7));
+    };
+    const zs = [];
+    for (let q = 0; q <= 26; q++) zs.push(HZ + 11 * (1 - cos(q / 26 * PI / 2)));
+    for (let q = 1; q <= 230; q++) zs.push(lerp(HZ + 11, G0 - 1.2, q / 230));
+    const zAt = v => zs[Math.round(v * (zs.length - 1))];
+    const outer = skin(576, zs.length - 1, (u, v) => { const z = zAt(v), a = u * TAU, q = body(z) - cut * flute(a, z); return [q * cos(a), q * sin(a), z]; },
+      (u, v) => { const z = zAt(v); return (1 - .5 * flute(u * TAU, z)) * lerp(.62, 1, ease(clamp((G0 - 1.2 - z) / 2.2))); });
+    const arc = [...Array(7)].map((_, i) => { const a = i / 6 * PI / 2; return [R - 1.5 + 1.5 * cos(a), END - 1.5 + 1.5 * sin(a)]; });
+    grip.add(new THREE.Mesh(join([outer,
+      ...facets([[2.1, HZ], [2.4, HZ]], 96),
+      turned([[FLUSH, G0 - 1.2], [FLUSH - .25, G0 - .5], [FLUSH - .8, G0 - .2]], 128, () => .7),
+      ...facets([[FLUSH - .8, G0 - .2], [R, G0 - .2]], 128, () => .7),
+      ...facets([[R, G0 - .6], [R - .6, G0], [CORE, G0 + 1.5], [CORE, G1 - 1.5], [R - .6, G1], [R, G1 + .6], [R, END - 1.5]], 128),
+      turned(arc, 128), ...facets([[R - 1.5, END], [BORE + 1.5, END]], 128),
+      ...facets([[BORE + 1.5, END], [BORE, END - 1.5], [BORE, 130]], 96, (u, v) => lerp(.7, .3, v))]), gripMat));
+  }
+  // torque limiter: two toothed rings, the lower on the shaft and the upper in the handle
+  const ghostParts = [], teeth = 10;
+  function ratchet(z0, z1, up, color) {
+    const tooth = a => { const q = (-a / TAU * teeth % 1 + 1) % 1; return (q < .88 ? q / .88 : (1 - q) / .12) * 1.7; };
+    const g = join([
+      turned([[4.7, z0], [4.7, z1]], 200), turned([[2.2, z0], [2.2, z1]], 200), turned([[4.7, up ? z0 : z1], [2.2, up ? z0 : z1]], 200),
+      skin(400, 1, (u, v) => { const a = u * TAU, q = lerp(4.7, 2.2, v); return [q * cos(a), q * sin(a), (up ? z1 : z0) + tooth(a)]; }),
+      skin(400, 1, (u, v) => { const a = u * TAU; return [4.7 * cos(a), 4.7 * sin(a), up ? lerp(z1, z1 + tooth(a), v) : lerp(z0 + tooth(a), z0 + 1.71, v)]; }),
+    ]);
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, metalness: .3, roughness: .35, side: THREE.DoubleSide, vertexColors: true, transparent: true }));
+    ghostParts.push(m); return m;
+  }
+  const lower = ratchet(117, 123, true, '#F59E0B'), upper = ratchet(123, 129, false, '#ffffff');
+  driver.add(lower); grip.add(upper);
+  const coil = new THREE.Mesh();
+  {
+    const pts = []; for (let i = 0; i <= 220; i++) { const q = i / 220, a = q * 9 * TAU, b = CORE + .6; pts.push(V(b * cos(a), b * sin(a), lerp(G0 + 2.4, G1 - 2.4, q))); }
+    coil.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 1300, .55, 8);
+    coil.material = thread(braid.blue.clone()); coil.material.map.repeat.set(320, 1); coil.material.bumpMap = null;
+    grip.add(coil);
+  }
+  const over = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.5, 0, 130), V(.8, 0, END - 16), V(2.5, 0, END - 3), V(7, 0, END + 1.6), V(11.5, 0, END + .6), V(R + .5, 0, END - 3), V(R - .6, 1, G1 - 1), V(CORE + .6, 4, G1 - 2.8)]), 120, .55, 10), thread(braid.white.clone()));
+  over.material.map.repeat.set(1, 1); over.material.bumpMap = null; grip.add(over);
+  const cap = new THREE.Group(); grip.add(cap);
+  const capMat = plastic({ color: '#1a94e0', metalness: .8, roughness: .3, clearcoat: .25 }), decalMat = new THREE.MeshStandardMaterial({ transparent: true, roughness: .5 });
+  {
+    // flush with the grip, with a soft shoulder rolling into a shallow dome
+    const ri = R + .25, ro = FLUSH, z0 = G0 + .5, base = END - 1, rise = 8.4, n = 2.7;
+    const domeZ = x => base + rise * (1 - min(1, x / ro) ** n) ** (1 / n);
+    const wall = [];
+    for (let i = 0; i <= 12; i++) wall.push([ro, lerp(z0 + .5, base, i / 12)]);
+    for (let i = 1; i <= 60; i++) { const a = i / 60 * PI / 2; wall.push([ro * cos(a) ** (2 / n), base + rise * sin(a) ** (2 / n)]); }
+    const inner = []; for (let i = 0; i <= 20; i++) { const x = ri * (1 - i / 20); inner.push([x, domeZ(x * ro / ri) - 1.6]); }
+    cap.add(new THREE.Mesh(join([turned([[ro - .5, z0], [ro - .15, z0 + .15], [ro, z0 + .5]], 128, () => .7), turned(wall, 160),
+      ...facets([[ro - .5, z0], [ri, z0], [ri, inner[0][1]]], 96, () => .5), turned(inner, 96, () => .45)]), capMat));
+    // the symbol, on a dense disc that follows the dome
+    const q = 8.6, disc = new THREE.PlaneGeometry(2 * q, 2 * q, 48, 48), P = disc.attributes.position;
+    for (let i = 0; i < P.count; i++) P.setZ(i, domeZ(hypot(P.getX(i), P.getY(i))) + .05);
+    disc.computeVertexNormals();
+    const mesh = new THREE.Mesh(disc, decalMat); mesh.visible = false; mesh.renderOrder = 2; cap.add(mesh);
+    const img = new Image();
+    img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 1024; c.getContext('2d').drawImage(img, 0, 0, 1024, 1024); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; decalMat.map = x; decalMat.needsUpdate = true; mesh.visible = true; wake(); };
+    // the brand pack's solid white symbol, which stays clear at this size
+    img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-50 -50 100 100" role="img" aria-label="SutureSocket symbol" style="display:block"><g transform="rotate(-30)"><path fill="#FFFFFF" fill-rule="evenodd" d="M-50 0A50 50 0 1 0 50 0A50 50 0 1 0 -50 0ZM32.42 -6.05A6.29 6.29 0 0 1 32.42 6.05A15.71 15.71 0 0 0 21.45 25.05A6.29 6.29 0 0 1 10.96 31.1A15.71 15.71 0 0 0 -10.96 31.1A6.29 6.29 0 0 1 -21.45 25.05A15.71 15.71 0 0 0 -32.42 6.05A6.29 6.29 0 0 1 -32.42 -6.05A15.71 15.71 0 0 0 -21.45 -25.05A6.29 6.29 0 0 1 -10.96 -31.1A15.71 15.71 0 0 0 10.96 -31.1A6.29 6.29 0 0 1 21.45 -25.05A15.71 15.71 0 0 0 32.42 -6.05Z"/><path d="M-15 0H15" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/></g></svg>');
+  }
+  for (const x of Object.values(braid)) if (x !== braid.bump) x.colorSpace = THREE.SRGBColorSpace;
+  coil.material.map.colorSpace = over.material.map.colorSpace = THREE.SRGBColorSpace;
+
+  /* ---------- labels ---------- */
+  const box = document.getElementById('labels');
+  const label = (text, sub) => { const d = document.createElement('div'); d.textContent = text; if (sub) { const s = document.createElement('small'); s.textContent = sub; d.append(s); } box.append(d); return d; };
+  const L = {
+    size: SIZES.map((s, i) => label(s.name, LOAD_NAMES[i])),
+    torx: SIZES.map(s => label(s.torx, s.name)),
+    kind: [['Suture', 'Free ends'], ['Tape', 'Free ends'], ['Suture', 'With needles'], ['Tape', 'With needles']].map(a => label(...a)),
+    plate: SIZES.map(s => label(s.name)),
+    clutch: label('Turning'),
+  };
+  L.clutch.style.textAlign = 'left';
+  const v = V(0, 0, 0);
+  function pin(el, x, y, z, o, ax = -50, ay = 0, dx = 0) {
+    el.style.opacity = o;
+    if (o < .01) return;
+    world.localToWorld(v.set(x, y, z)).project(camera);
+    const w = el.offsetWidth, px = clamp((v.x + 1) / 2 * innerWidth + dx, 4 - ax / 100 * w, innerWidth - 4 - (1 + ax / 100) * w);
+    el.style.transform = `translate(${px}px,${(1 - v.y) / 2 * innerHeight}px) translate(${ax}%,${ay}%)`;
+  }
+
+  const show = (m, o) => { m.visible = o > .004; };
+  const fade = (mat, o) => { const see = o < .996; if (mat.transparent !== see) { mat.transparent = see; mat.needsUpdate = true; } mat.opacity = o; mat.depthWrite = o > .6; };
+
+  /* ---------- draw one frame ---------- */
+  let W = 0, H = 0, idle = 0, before = 0;
+  function resize() {
+    W = innerWidth; H = document.getElementById('scene').clientHeight || innerHeight;
+    renderer.setPixelRatio(min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false); measure(); wake();
+  }
+  function frame(t, time) {
+    const tall = W / H < 1 || W <= 820, rows = tall && W / H < 1;
+    const el = T.el(t) * PI / 180, az = T.az(t) * PI / 180;
+    const up = [0, sin(el), cos(el)]; // screen-up, used to stack rows on phones
+
+    const line = [[-20.5, 0], [-13, 0], [-4.6, 0], [5.6, 0], [18, 0]];
+    /* layout of the five sizes, and of the four suture kinds */
+    const five = rows ? [[-8, 8.6], [0, 8.6], [8.2, 8.6], [-5.6, -7.2], [5.2, -7.2]] : line.map(q => [...q]);
+    // on phones the sizes sit in two rows, but line up in one for the plates
+    const inLine = rows ? between(t, 3.12, 3.45, 4.35, 4.75) : 0;
+    five.forEach((q, i) => { q[0] = lerp(q[0], line[i][0], inLine); q[1] = lerp(q[1], line[i][1], inLine); });
+    const four = rows ? [[-10.5, 13], [10.5, 13], [-10.5, -13], [10.5, -13]] : [[-33.5, 0], [-12, 0], [11, 0], [34.5, 0]];
+    const spread = T.spread(t), kind = T.kinds(t), away = span(t, 5.25, 5.55);
+    const m5 = five[MAIN];
+    const len = T.tail(t) * (rows ? lerp(1, .52, span(t, 2.4, 2.8) * (1 - span(t, 5.3, 5.5))) : 1), relax = T.relax(t) * (1 - between(t, 5.4, 5.6, 6.44, 6.72)), plates5 = T.plates(t), tight = min(spread, 1);
+    const offX = -m5[0] * tight * (1 - away), offR = -m5[1] * tight * (1 - away);
+
+    sockets.forEach((g, i) => {
+      const isMain = i === MAIN, dx = (five[i][0] - m5[0]) * spread, dr = (five[i][1] - m5[1]) * min(spread, 1);
+      const o = isMain ? 1 : spread > .002 ? 1 - away : 0;
+      show(g, o);
+      const drop = between(t, 3.15, 3.35, 3.45, 3.9), sc = isMain ? 1 : lerp(4.85 / SIZES[i].od, 1, ease(clamp(spread * 1.4)));
+      const x = isMain ? 0 : dx, y = isMain ? 0 : dr * up[1], z = isMain ? 0 : dr * up[2];
+      g.userData.at = [x, y, z];
+      // rises without turning, then screws in clockwise: four turns at the thread's own lead
+      const lead = SIZES[i].od * .196, raise = drop * lead * 4;
+      g.position.set(x, y, z + raise);
+      g.rotation.z = t > 3.4 ? raise / lead * TAU : 0;
+      g.scale.setScalar(sc);
+      if (o > .004) g.userData.update(len, relax, time, isMain && t > 5.35);
+      const p = plates[i]; show(p, plates5); fade(p.material, plates5);
+      p.position.set(x, y, z - (1 - plates5) * 9);
+    });
+    kinds.forEach((g, i) => {
+      if (!i) return;
+      show(g, kind > .002 ? 1 : 0);
+      if (!g.visible) return;
+      const dx = (four[i][0] - four[0][0]) * kind, dr = (four[i][1] - four[0][1]) * kind;
+      g.position.set(dx, dr * up[1], dr * up[2]); g.scale.setScalar(lerp(.98, 1, kind)); g.userData.at = g.position.toArray();
+      g.userData.update(len, relax, time);
+    });
+
+    const lp = T.plate(t); show(bigPlate, lp); fade(bigPlate.material, lp); bigPlate.position.z = -(1 - lp) * 26;
+
+    /* driver */
+    const lift = T.lift(t), ghost = T.ghost(t), capUp = T.cap(t), first = t < 3.5;
+    driver.visible = t < 1.72 || (t > 5.25 && t < 6.52);
+    driver.position.z = lift;
+    let turn = T.spin(t), slip = 0;
+    if (first) {
+      if (!calm && t < .1) idle -= clamp(time - before, 0, .1) * .35;
+      turn += lerp(idle, Math.floor(idle / PI) * PI, span(t, .1, .85));
+      if (t < .86) main.rotation.z = turn;
+    }
+    before = time;
+    let status = 'Turning', hop = 0;
+    if (!first) {
+      const c = calm ? 2.6 : time % 5, step = TAU / teeth; // the loop ends a whole number of teeth and flutes round
+      turn = -min(c, 2) * .4 * PI;
+      const s = max(0, c - 2) * .4 * PI; slip = -s;
+      status = s > 0 ? 'Limit reached' : 'Turning';
+      const q = (s / step) % 1; hop = s > 0 ? (q < .88 ? q / .88 : (1 - q) / .12) * 1.6 : 0;
+      if (ghost < .02) { turn = slip = hop = 0; }
+    }
+    driver.rotation.z = turn; grip.rotation.z = slip; upper.position.z = hop;
+    if (!first && ghost > .02) main.rotation.z = turn;
+    fade(gripMat, lerp(1, .2, ghost));
+    ghostParts.forEach(m => { show(m, ghost); m.material.opacity = ghost; });
+    show(cap, first ? 1 - span(capUp, .75, 1) : 1); cap.position.z = first ? capUp * 70 : 0;
+    fade(capMat, first ? 1 - span(capUp, .55, 1) : 1); decalMat.opacity = capMat.opacity;
+    const un = first ? T.unwind(t) : 0;
+    coil.geometry.setDrawRange(0, Math.floor(1300 * (1 - un)) * 48); over.visible = un < .5;
+
+    /* camera: fit the subject into the space the text leaves free */
+    const sd = T.side(t);
+    const i0 = Math.floor(t), textEnd = lerp(ends[i0], ends[min(i0 + 1, ends.length - 1)], ease(t - i0)) / H;
+    const room = clamp(.95 - textEnd, .4, .62);
+    const free = tall ? { x: 0, y: -1 + 2 * (.03 + room / 2), w: .92, h: room } : { x: lerp(.44, 0, sd), y: lerp(-.03, -.19, sd), w: lerp(.52, .94, sd), h: lerp(.86, .66, sd) };
+    let wide = T.wide(t), high = T.high(t);
+    if (rows) {
+      const a = span(t, 2.35, 2.85) * (1 - span(t, 5.3, 5.8)), b = span(t, 6.4, 6.95);
+      wide = lerp(lerp(wide, lerp(25, 50, inLine), a), 50, b); high = lerp(lerp(high, 38, a), 58, b);
+    }
+    const view = max(high / free.h, wide / (W / H * free.w));
+    const k4 = kind, tx = lerp(offX, -four[0][0], k4), tr = lerp(offR, -four[0][1], k4);
+    const aim = V(tx, tr * up[1], T.aimZ(t) + tr * up[2]);
+    world.updateMatrixWorld(); world.localToWorld(aim);
+    const dist = view / 2 / Math.tan(10 * PI / 180), dir = V(sin(az) * cos(el), sin(el), cos(az) * cos(el));
+    camera.position.copy(aim).addScaledVector(dir, dist);
+    const right = V(cos(az), 0, -sin(az)), upv = V(0, 0, 0).crossVectors(dir, right), roll = T.roll(t) * PI / 180;
+    camera.up.copy(upv).multiplyScalar(cos(roll)).addScaledVector(right, sin(roll));
+    camera.lookAt(aim);
+    camera.aspect = W / H; camera.near = max(.5, dist * .3); camera.far = dist * 3 + 300; camera.updateProjectionMatrix();
+    camera.projectionMatrix.elements[8] = -free.x; camera.projectionMatrix.elements[9] = -free.y;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    camera.updateMatrixWorld();
+    // seen from above, the faces mirror the main light, so turn it down to keep them grey
+    const glare = T.above(t);
+    scene.environmentIntensity = lerp(1, .72, glare); sun.intensity = lerp(1.5, 1, glare);
+    renderer.render(scene, camera);
+
+    /* labels */
+    const dark = T.light(t) > .5; box.style.color = dark ? '#0C1E35' : '#fff';
+    const below = (g, k) => { const [x, y, z] = g.userData.at; return [x - up[0] * k, y - up[1] * k, z - up[2] * k]; };
+    const oS = between(t, 2.72, 2.88, 3.12, 3.22), oP = between(t, 3.66, 3.82, 4.14, 4.26), oT = between(t, 4.74, 4.9, 5.12, 5.24), oK = span(t, 6.82, 6.96);
+    sockets.forEach((g, i) => {
+      L.size[i].lastChild.style.cssText = rows && i < 4 ? 'width:4.6em;margin:auto;white-space:normal;line-height:1.2' : '';
+      pin(L.size[i], ...below(g, rows ? SIZES[i].len + 1.6 : 6), oS);
+      const [x, y, z] = g.userData.at, [, gap, across] = styles[i];
+      L.plate[i].style.fontSize = rows ? '14px' : '';
+      pin(L.plate[i], x, y - gap - across * .58 - .5, z - SIZES[i].len, oP, -50, 0);
+      pin(L.torx[i], ...below(g, rows ? SIZES[i].od / 2 + 1.2 : 5.4), oT);
+    });
+    kinds.forEach((g, i) => pin(L.kind[i], ...below(g, rows ? 5 : 11), oK));
+    const oC = between(t, 5.86, 5.98, 6.1, 6.2);
+    if (L.clutch.firstChild.data !== status) { L.clutch.firstChild.data = status; L.clutch.style.color = status === 'Turning' ? '' : 'var(--amber)'; }
+    if (tall) pin(L.clutch, 0, 0, 84, oC, -100, -50, -18); else pin(L.clutch, 0, 0, 123, oC, 0, -50, 19 * H / view);
+  }
+
+  /* ---------- run ---------- */
+  let shown = scrollT(), last = 0, dirty = true, raf = 0;
+  function wake() { dirty = true; if (!raf) raf = requestAnimationFrame(tick); }
+  function tick(ms) {
+    raf = 0;
+    const dt = min(.05, (ms - last) / 1000 || .016); last = ms;
+    const goal = scrollT(), hidden = scrollY > cover + 4;
+    const moved = abs(goal - shown) > 1e-4;
+    // glide towards the scroll position; jump when a link skips several sections
+    shown = moved ? (calm ? goal : lerp(goal, shown, Math.exp(-dt * 9))) : goal;
+    paintPage(shown);
+    if (!hidden && (moved || dirty || !calm)) { frame(shown, ms / 1000); dirty = false; }
+    if (!hidden && (!calm || moved)) raf = requestAnimationFrame(tick);
+  }
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', resize);
+  new ResizeObserver(() => { measure(); wake(); }).observe(document.body);
+  document.fonts?.ready.then(() => { measure(); wake(); });
+  resize();
+}
+
+</script>
 </body>
 </html>
